@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer"><title>Blend Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+/* Colours come only from theme.css variables. */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font);color:var(--tx);min-height:100dvh;background:radial-gradient(900px 500px at 100% -10%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%),radial-gradient(700px 400px at 0% 0%,color-mix(in srgb,var(--a) 10%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+a{color:var(--b)}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shell{display:grid;grid-template-columns:240px 1fr;min-height:100dvh}
+aside#nav{background:color-mix(in srgb,var(--bg2) 88%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-right:1px solid var(--hair);padding:14px 10px;position:sticky;top:0;height:100dvh;overflow-y:auto}
+aside .grp{font-size:.64rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--amber);opacity:.85;margin:18px 10px 6px}
+aside button.ni{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:var(--tx);font:inherit;font-size:.9rem;padding:9px 10px;border-radius:12px;cursor:pointer;text-align:left;min-height:38px;transition:background var(--t),color var(--t)}
+aside button.ni:hover{background:var(--card)}
+aside button.ni.on{background:linear-gradient(90deg,color-mix(in srgb,var(--a) 18%,transparent),color-mix(in srgb,var(--card) 70%,transparent));color:var(--b);font-weight:650;box-shadow:inset 3px 0 0 var(--a),inset 0 0 0 1px var(--hair)}
+aside .cnt{margin-left:auto;background:var(--a);color:var(--on-accent);border-radius:99px;font-size:.68rem;padding:1px 7px;font-weight:800}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-bottom:1px solid var(--hair);background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);position:sticky;top:0;z-index:20;gap:10px}
+.logo{font-family:var(--font-display);font-weight:600;font-size:1.3rem;letter-spacing:-.03em;display:flex;gap:8px;align-items:center}
+.logo i{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--c) 50%);box-shadow:0 0 14px color-mix(in srgb,var(--a) 55%,transparent)}
+#burger{display:none}
+main#main{padding:20px 22px 60px;max-width:1100px}
+h2{font-family:var(--font-display);font-weight:500;letter-spacing:-.015em;font-size:1.6rem;margin-bottom:6px}h3{margin-bottom:6px;font-size:1.02rem}
+.mu{color:var(--mu);font-size:.88rem}.xs{font-size:.76rem}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:650;padding:11px 20px;border-radius:99px;color:var(--on-accent);background:var(--grad);white-space:nowrap;box-shadow:0 4px 16px color-mix(in srgb,var(--a) 22%,transparent);transition:transform var(--t-fast) var(--ease),box-shadow var(--t),filter var(--t)}
+.btn:hover{filter:brightness(1.06);box-shadow:var(--glow)}.btn:active{transform:scale(.97)}
+.btn.g{background:color-mix(in srgb,var(--bg2) 60%,transparent);color:var(--tx);border:1px solid var(--hair-2);box-shadow:none}.btn.g:hover{border-color:color-mix(in srgb,var(--b) 55%,transparent)}
+.btn.d{background:var(--bad);color:var(--on-accent)}
+.btn.sm{padding:7px 13px;font-size:.8rem}.btn.w{width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+input,select,textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:inherit;margin:5px 0 12px}
+textarea{resize:vertical;min-height:80px;font-size:.9rem}
+textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;min-height:160px}
+input,select,textarea{transition:border-color var(--t),box-shadow var(--t)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px color-mix(in srgb,var(--b) 18%,transparent)}
+input.bad,textarea.bad{border-color:var(--bad);outline-color:var(--bad)}
+input[type=checkbox]{width:auto;margin:0;accent-color:var(--a);transform:scale(1.25)}
+input[type=color]{width:46px;height:38px;padding:2px;margin:0;cursor:pointer}
+label{font-size:.8rem;color:var(--mu);font-weight:600}
+label.cb{display:flex;gap:8px;align-items:center;margin:4px 0 12px;color:var(--tx);font-weight:500}
+.card{background:var(--sheen),var(--glass);border:1px solid var(--hair);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow-1)}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}.wrap{flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:12px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{transition:border-color var(--t),transform var(--t) var(--ease)}.stat:hover{border-color:color-mix(in srgb,var(--b) 35%,transparent)}
+.stat .n{font-family:var(--font-display);font-size:2rem;font-weight:500;letter-spacing:-.02em;margin-top:4px;line-height:1.1}
+.badge{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);font-weight:700;white-space:nowrap}
+.badge.bad{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
+.badge.warn{background:color-mix(in srgb,var(--amber) 20%,transparent);color:var(--amber)}
+.badge.mu{background:color-mix(in srgb,var(--mu) 18%,transparent);color:var(--mu)}
+.badge.promo{background:color-mix(in srgb,var(--b) 20%,transparent);color:var(--b)}
+.pill{display:inline-block;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--mu);cursor:pointer;margin:0 6px 8px 0;font-size:.82rem}
+.pill.on{background:var(--grad);color:var(--on-accent);font-weight:700;border-color:transparent}
+.tw{overflow-x:auto;border:1px solid var(--hair);border-radius:14px;background:color-mix(in srgb,var(--card) 82%,transparent);box-shadow:var(--shadow-1)}
+table.t{width:100%;border-collapse:collapse;font-size:.8rem}
+table.t td,table.t th{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+table.t th{color:var(--mu);font-weight:600;background:var(--bg2);position:sticky;top:0}
+table.t tr:last-child td{border-bottom:0}
+table.t tbody tr{transition:background var(--t-fast)}table.t tbody tr:hover{background:color-mix(in srgb,var(--tx) 3%,transparent)}
+table.t input,table.t select{margin:0;padding:7px 9px;font-size:.8rem}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;font-size:.85rem}.kv b{color:var(--mu);font-weight:600}
+.toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-120px);background:var(--ok);color:var(--on-accent);font-weight:700;padding:11px 20px;border-radius:99px;transition:transform .45s var(--ease-spring);z-index:200;max-width:90%;box-shadow:var(--shadow-2)}
+.toast.err{background:var(--bad)}
+.toast.show{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(6,2,4,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;animation:bl-fade .2s var(--ease) both}
+.modal>div{background:var(--sheen),var(--bg2);width:min(640px,100%);border-radius:var(--r);padding:22px;max-height:92dvh;overflow:auto;border:1px solid var(--hair-2);box-shadow:var(--shadow-3);animation:bl-pop .35s var(--ease-out) both}
+.modal>div.wide{width:min(980px,100%)}
+.empty{text-align:center;color:var(--mu);padding:40px 20px}
+.warn{background:color-mix(in srgb,var(--amber) 14%,transparent);border:1px solid var(--amber);padding:10px 12px;border-radius:12px;font-size:.82rem;margin:8px 0}
+.err-box{background:color-mix(in srgb,var(--bad) 14%,transparent);border:1px solid var(--bad);padding:10px 12px;border-radius:12px;font-size:.84rem;margin:8px 0}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);gap:12px}
+.tog{position:relative;width:42px;height:24px;flex:none;display:inline-block}
+.tog input{opacity:0;width:0;height:0;position:absolute}
+.tog span{position:absolute;inset:0;background:var(--line);border-radius:99px;cursor:pointer;transition:.2s}
+.tog span::before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:var(--tx);border-radius:50%;transition:.2s}
+.tog input:checked+span{background:var(--a)}
+.tog input:checked+span::before{transform:translateX(18px)}
+.md{line-height:1.55;font-size:.92rem}.md h1,.md h2,.md h3{margin:14px 0 6px}.md h1{font-size:1.4rem}.md h2{font-size:1.2rem}.md h3{font-size:1.02rem}.md p{margin:8px 0}.md ul,.md ol{margin:8px 0 8px 22px}.md code{background:var(--bg);padding:1px 5px;border-radius:6px}
+.preview-box{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);max-height:62dvh;overflow:auto}
+.swatch{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:inline-block;vertical-align:middle}
+.wm{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;gap:40px;align-content:center;justify-content:center;transform:rotate(-24deg) scale(1.5);opacity:.16;color:var(--tx);font-weight:700;font-size:.8rem;user-select:none}
+.auth{min-height:100dvh;display:grid;place-items:center;padding:20px}.auth>div{width:min(420px,100%)}
+.media-img{width:100%;border-radius:14px;aspect-ratio:1;object-fit:cover;background:var(--bg)}
+.ok-tx{color:var(--ok)}.bad-tx{color:var(--bad)}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid var(--line);border-top-color:var(--a);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+pre.cmd{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.76rem;overflow-x:auto;white-space:pre-wrap;word-break:break-all;margin:8px 0}
+@media (max-width:860px){
+  .shell{grid-template-columns:1fr}
+  aside#nav{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:60;transform:translateX(-105%);transition:transform .25s;box-shadow:var(--glow)}
+  aside#nav.open{transform:none}
+  #scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:55;display:none}
+  #scrim.open{display:block}
+  #burger{display:inline-block}
+  main#main{padding:16px 14px 60px}
+  .grid2{grid-template-columns:1fr}
+  .top{padding:10px 14px}
+}
+</style></head><body>
+<div id="app"></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="cms.js"></script><script>
+'use strict';
+const CFG=window.BLEND_CONFIG||{};const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ja=v=>esc(JSON.stringify(v)); /* safe value inside a double-quoted inline handler */
+const fmtD=d=>d?new Date(d).toLocaleString():'-';
+const fmtDay=d=>d?new Date(d).toLocaleDateString():'-';
+const kes=n=>'KSh '+Number(n||0).toLocaleString();
+let sb,user,tab='dash',adm=null,cur=null,a360='overview',acc=null,navCounts={};
+
+/* ---------- feedback ---------- */
+let toastT;
+function toast(t,isErr){const e=$('#toast');e.textContent=t;e.classList.toggle('err',!!isErr);e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),isErr?4200:2400)}
+const ok=t=>toast(t||'Saved');
+async function rpc(fn,a){const {data,error}=await sb.rpc(fn,a||{});if(error){toast(error.message||'Request failed',true);throw error}return data}
+/* rpc + success toast; returns undefined on failure (error already toasted) */
+async function act(fn,a,msg){try{const d=await rpc(fn,a);ok(msg);return d===undefined?true:d}catch(e){return undefined}}
+function modal(html,wide){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="${wide?'wide':''}">${html}</div>`;m.addEventListener('click',e=>{if(e.target===m)m.remove()});document.body.appendChild(m);return m}
+function confirmBox(title,text,danger,okLabel){return new Promise(res=>{const m=modal(`<h3>${esc(title)}</h3><p class="mu" style="margin:8px 0 16px">${esc(text||'')}</p><div class="row"><button class="btn ${danger?'d':''}" data-y>${esc(okLabel||(danger?'Yes, continue':'Confirm'))}</button><button class="btn g" data-n>Cancel</button></div>`);
+  m.querySelector('[data-y]').onclick=()=>{m.remove();res(true)};m.querySelector('[data-n]').onclick=()=>{m.remove();res(false)};m.addEventListener('click',e=>{if(e.target===m)res(false)})})}
+function askReason(label,min){min=min||8;return new Promise(res=>{const m=modal(`<h3>Reason required</h3><p class="mu xs" style="margin:4px 0 8px">${esc(label)}. This is recorded in the audit log with your name.</p><textarea id="rsnt" rows="3" maxlength="300" placeholder="e.g. Investigating report #1842"></textarea><div class="row"><button class="btn" data-y>Continue</button><button class="btn g" data-n>Cancel</button></div>`);
+  m.querySelector('[data-y]').onclick=()=>{const v=m.querySelector('#rsnt').value.trim();if(v.length<min)return toast('Write at least '+min+' characters',true);m.remove();res(v)};m.querySelector('[data-n]').onclick=()=>{m.remove();res(null)}})}
+const loading=()=>{$('#main').innerHTML='<div class="empty"><span class="spin"></span></div>'};
+
+/* ---------- auth (email magic link, staff only) ---------- */
+async function start(){
+  if(!CFG.url||CFG.url.includes('YOUR')){$('#app').innerHTML='<div class="auth"><div class="card"><h2>Add your Supabase details to config.js</h2></div></div>';return}
+  sb=supabase.createClient(CFG.url,CFG.key);
+  try{if(window.BlendCMS&&BlendCMS.init){await BlendCMS.init(sb);BlendCMS.applyTheme&&BlendCMS.applyTheme()}}catch(e){}
+  const {data}=await sb.auth.getSession();user=data.session?data.session.user:null;
+  sb.auth.onAuthStateChange((e,s)=>{const u=s?s.user:null;if((u&&u.id)!==(user&&user.id)){user=u;gate()}});gate()}
+async function gate(){
+  if(!user)return $('#app').innerHTML=`<div class="auth"><div class="card"><div class="logo"><i></i>blend admin</div><h2 style="margin:14px 0">Staff sign in</h2><p class="mu" style="margin:0 0 10px">We'll email you a secure sign-in link.</p><input id="em" type="email" placeholder="Email" autocomplete="username" onkeydown="if(event.key==='Enter')login()"><button class="btn w" onclick="login()">Email me a link</button></div></div>`;
+  const {data,error}=await sb.rpc('is_admin');if(error||!data)return $('#app').innerHTML=`<div class="auth"><div class="card"><h2>No access</h2><p class="mu">This account is not a staff member.</p><button class="btn g" style="margin-top:12px" onclick="sb.auth.signOut()">Sign out</button></div></div>`;
+  await loadMe();
+  const h=(location.hash||'').replace('#/','');if(h)tab=h;
+  shell()}
+window.login=async()=>{const em=$('#em').value.trim();if(!em)return toast('Enter your email',true);const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false,emailRedirectTo:location.origin+'/admin.html'}});if(error)return toast(error.message,true);$('#app').innerHTML=`<div class="auth"><div class="card"><h2>Check your email</h2><p class="mu">If ${esc(em)} is a staff account, a sign-in link is on its way. Open it on this device.</p></div></div>`}
+async function mfaEnroll(){const {data,error}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Blend admin'});if(error)return toast(error.message,true);
+  $('#app').innerHTML=`<div class="auth"><div class="card"><h2>Set up two-step sign-in</h2><p class="mu" style="margin:8px 0">Staff accounts require an authenticator app (Google Authenticator, Authy, 1Password). Scan this code, then enter the 6-digit code.</p><img src="${data.totp.qr_code}" alt="QR code" style="width:200px;background:var(--tx);border-radius:12px;margin:10px auto;display:block"><p class="mu xs" style="text-align:center;word-break:break-all">Manual key: ${esc(data.totp.secret)}</p><input id="mc" inputmode="numeric" maxlength="6" placeholder="123456" style="text-align:center;font-size:1.4rem"><button class="btn w" onclick="mfaGo(${ja(data.id)})">Verify and continue</button><button class="btn g w" style="margin-top:10px" onclick="sb.auth.signOut()">Sign out</button></div></div>`}
+async function mfaVerify(){const {data,error}=await sb.auth.mfa.listFactors();if(error)return toast(error.message,true);const f=(data.totp||[]).find(x=>x.status==='verified');if(!f)return mfaEnroll();
+  $('#app').innerHTML=`<div class="auth"><div class="card"><h2>Enter your 6-digit code</h2><input id="mc" inputmode="numeric" maxlength="6" placeholder="123456" style="text-align:center;font-size:1.4rem" autofocus onkeydown="if(event.key==='Enter')mfaGo(${ja(f.id)})"><button class="btn w" onclick="mfaGo(${ja(f.id)})">Verify</button><button class="btn g w" style="margin-top:10px" onclick="sb.auth.signOut()">Sign out</button></div></div>`}
+window.mfaGo=async id=>{const ch=await sb.auth.mfa.challenge({factorId:id});if(ch.error)return toast(ch.error.message,true);const v=await sb.auth.mfa.verify({factorId:id,challengeId:ch.data.id,code:$('#mc').value.trim()});if(v.error)return toast('Wrong code',true);gate()}
+async function loadMe(){const {data}=await sb.rpc('admin_me');adm=data}
+const can=p=>!!adm&&((adm.perms||[]).includes(p)||(adm.break_glass||[]).includes(p));
+
+/* ---------- sections & navigation ---------- */
+const SECTIONS=[
+  ['Overview',[['dash','📊','Dashboard',()=>can('stats')||can('moderate')||can('audit_view')]]],
+  ['Content',[['blocks','🧱','Site copy',()=>can('cms')],['faq','❓','FAQ',()=>can('cms')],['interests','🏷️','Interests',()=>can('cms')],['prompts','💬','Profile prompts',()=>can('cms')],['plans','💳','Plans & prices',()=>can('cms')],['legal','📄','Legal docs',()=>can('cms')],['ann','📣','Announcements',()=>can('cms')]]],
+  ['Configuration',[['flags','🚦','Feature flags',()=>can('cms')],['theme','🎨','Theme colours',()=>can('cms')],['settings','⚙️','General settings',()=>can('cms')],['banned','🚫','Banned words',()=>can('cms')||can('moderate')],['secrets','🔐','Secrets status',()=>can('cms')||can('manage_admins')]]],
+  ['Moderation',[['reports','🚩','Reports',()=>can('moderate'),'reports_open'],['users','👥','Users',()=>can('moderate')||can('account_view')],['verify','✅','Verification',()=>can('verify'),'verifications_pending'],['media','🖼️','Media review',()=>can('moderate')],['appeals','⚖️','Appeals',()=>can('moderate')],['risk','🕸️','Risk links',()=>can('risk_view')]]],
+  ['Business',[['payments','💰','Payments',()=>can('payments_view')],['waitlist','📝','Waitlist',()=>can('cms')]]],
+  ['Admin',[['staff','🛡️','Staff & roles',()=>can('manage_admins')],['audit','📜','Audit log',()=>can('audit_view')]]]];
+const allowed=()=>SECTIONS.flatMap(g=>g[1]).filter(s=>s[3]());
+function shell(){
+  $('#app').innerHTML=`<div class="shell"><aside id="nav"></aside><div id="scrim" onclick="navOpen(false)"></div><div><div class="top"><div class="row"><button class="btn g sm" id="burger" onclick="navOpen(true)" aria-label="Menu">☰</button><div class="logo"><i></i>blend admin</div></div><div class="row"><span class="mu xs">${esc(adm.role)} · ${esc((user.email||'').split('@')[0])}</span><button class="btn g sm" onclick="sb.auth.signOut()">Sign out</button></div></div><main id="main"></main></div></div>`;
+  go(tab)}
+window.navOpen=o=>{$('#nav').classList.toggle('open',o);$('#scrim').classList.toggle('open',o)};
+function drawNav(){$('#nav').innerHTML=SECTIONS.map(([g,items])=>{const vis=items.filter(s=>s[3]());if(!vis.length)return'';return `<div class="grp">${esc(g)}</div>`+vis.map(s=>`<button class="ni ${tab===s[0]?'on':''}" onclick="go('${s[0]}')"><span>${s[1]}</span>${esc(s[2])}${s[4]&&navCounts[s[4]]?`<span class="cnt">${navCounts[s[4]]}</span>`:''}</button>`).join('')}).join('')||'<p class="mu" style="padding:10px">Your role has no sections.</p>'}
+window.go=async t=>{const al=allowed();if(!al.find(s=>s[0]===t))t=al.length?al[0][0]:'none';tab=t;history.replaceState(null,'','#/'+t);drawNav();navOpen(false);loading();window.scrollTo(0,0);
+  const fn=VIEWS[t];if(!fn){$('#main').innerHTML='<div class="empty">Your role cannot see any sections. Ask an owner.</div>';return}
+  try{await fn()}catch(e){$('#main').innerHTML=`<div class="err-box">Could not load this section: ${esc(e&&e.message||e)}</div><button class="btn g sm" onclick="go(${ja(t)})">Retry</button>`}};
+
+/* ---------- shared data helpers ---------- */
+let siteCfg=null;
+async function getCfg(force){if(siteCfg&&!force)return siteCfg;try{siteCfg=await rpcQuiet('public_site_config')||{}}catch(e){siteCfg={}}return siteCfg}
+async function rpcQuiet(fn,a){const {data,error}=await sb.rpc(fn,a||{});if(error)throw error;return data}
+/* Reads a CMS table directly (RLS decides which rows) and falls back to public_site_config. */
+async function readTable(table,fallback){let rows=null,partial=false;
+  try{const {data,error}=await sb.from(table).select('*');if(!error&&Array.isArray(data))rows=data}catch(e){}
+  if(!rows||!rows.length){const c=await getCfg(true);const fb=fallback?fallback(c):[];if(fb.length){rows=fb;partial=true}else rows=rows||[]}
+  return {rows,partial}}
+const asArr=d=>Array.isArray(d)?d:(d&&typeof d==='object'?(Array.isArray(d.items)?d.items:Array.isArray(d.rows)?d.rows:[]):[]);
+async function settingsList(){const d=await rpc('admin_list_settings');
+  if(Array.isArray(d))return d.map(x=>({key:x.key,value:x.value??'',is_public:!!x.is_public,updated_at:x.updated_at}));
+  if(d&&typeof d==='object')return Object.entries(d).map(([k,v])=>v&&typeof v==='object'?{key:k,value:v.value??'',is_public:!!v.is_public,updated_at:v.updated_at}:{key:k,value:v??'',is_public:false});
+  return []}
+function toLocalInput(iso){if(!iso)return'';const d=new Date(iso);if(isNaN(d))return'';const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`}
+const tog=(checked,handler,title)=>`<label class="tog" title="${esc(title||'')}"><input type="checkbox" ${checked?'checked':''} onchange="${handler}"><span></span></label>`;
+const maskPhone=p=>{p=String(p||'');if(p.includes('•')||p.includes('*'))return esc(p);return p.length>6?esc(p.slice(0,4)+'•'.repeat(Math.max(3,p.length-6))+p.slice(-2)):esc(p?'•••'+p.slice(-2):'-')};
+
+/* ---------- tiny safe markdown (escape first, then format) ---------- */
+function mdInline(s){return s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<i>$2</i>')
+  .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|\/|#)[^)\s]*)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')}
+function md(src){const lines=esc(src||'').split(/\r?\n/);let out='',list=null,para=[];
+  const flushP=()=>{if(para.length){out+='<p>'+mdInline(para.join(' '))+'</p>';para=[]}};const flushL=()=>{if(list){out+=`</${list}>`;list=null}};
+  for(const l of lines){let m;
+    if(!l.trim()){flushP();flushL();continue}
+    if((m=l.match(/^(#{1,3})\s+(.*)$/))){flushP();flushL();out+=`<h${m[1].length}>${mdInline(m[2])}</h${m[1].length}>`;continue}
+    if((m=l.match(/^\s*[-*]\s+(.*)$/))){flushP();if(list!=='ul'){flushL();out+='<ul>';list='ul'}out+='<li>'+mdInline(m[1])+'</li>';continue}
+    if((m=l.match(/^\s*\d+[.)]\s+(.*)$/))){flushP();if(list!=='ol'){flushL();out+='<ol>';list='ol'}out+='<li>'+mdInline(m[1])+'</li>';continue}
+    flushL();para.push(l.trim())}
+  flushP();flushL();return out||'<p class="mu">Nothing to preview.</p>'}
+
+/* ---------- DASHBOARD ---------- */
+async function dash(){let html='<h2>Dashboard</h2>';
+  if(can('stats')){let s=null;try{s=await rpcQuiet('admin_stats_v2')}catch(e){html+=`<div class="err-box">admin_stats_v2: ${esc(e.message)}</div>`}
+    if(s){navCounts={reports_open:s.reports_open,verifications_pending:s.verifications_pending};drawNav();
+      const k=[['Users',s.users],['New (7 days)',s.new_7d],['Active (24h)',s.active_24h],['Matches (7 days)',s.matches_7d],['Messages (24h)',s.messages_24h],['Open reports',s.reports_open,'reports'],['Verifications pending',s.verifications_pending,'verify'],['Revenue (30 days)',kes(s.revenue_kes_30d),'payments'],['Payments (30 days)',s.payments_30d,'payments'],['Waitlist',s.waitlist,'waitlist']];
+      html+=`<div class="grid">${k.map(x=>`<div class="card stat" style="margin:0;${x[2]&&allowed().find(a=>a[0]===x[2])?'cursor:pointer':''}" ${x[2]&&allowed().find(a=>a[0]===x[2])?`onclick="go('${x[2]}')"`:''}><div class="mu xs">${esc(x[0])}</div><div class="n">${esc(x[1]??'-')}</div></div>`).join('')}</div>`}}
+  else if(can('moderate')){const s=await rpc('admin_stats');navCounts={reports_open:s.open_reports};drawNav();const k=[['Users',s.users],['Active 24h',s.active_24h],['Matches',s.matches],['Messages 24h',s.messages_24h],['Photos to review',s.pending_photos],['Open reports',s.open_reports],['Banned',s.banned]];
+    html+=`<div class="grid">${k.map(x=>`<div class="card stat" style="margin:0"><div class="mu xs">${esc(x[0])}</div><div class="n">${esc(x[1]??'-')}</div></div>`).join('')}</div>`}
+  if(can('audit_view')){let l=[];try{l=await rpcQuiet('admin_audit_recent',{lim:15})||[]}catch(e){}
+    html+=`<div class="row sp" style="margin-top:18px"><h3>Recent staff activity</h3><button class="btn g sm" onclick="go('audit')">Full audit log</button></div>${auditTable(l)}`}
+  $('#main').innerHTML=html}
+
+/* ---------- GENERIC CRUD (blocks, faq, interests, prompts, plans, announcements) ---------- */
+const CRUD={
+  blocks:{title:'Site copy & landing sections',help:'Text and structured data for the landing page and other pages. "data" is a JSON object the page reads for lists, buttons and images. Unpublished blocks fall back to the built-in copy.',
+    table:'content_blocks',key:'slug',up:'admin_upsert_block',del:'admin_delete_block',delArg:r=>({p_slug:r.slug}),toggle:'published',sortable:true,
+    fallback:c=>Object.entries(c.blocks||{}).map(([slug,v],i)=>({slug,title:v.title,body:v.body,data:v.data||{},sort:v.sort??i,published:true})),
+    fields:[{k:'slug',l:'Slug (a-z, 0-9, _)',t:'text',req:1,pat:/^[a-z0-9_]{2,40}$/,keyOnly:1},{k:'title',l:'Title',t:'text'},{k:'body',l:'Body',t:'textarea'},{k:'data',l:'Data (JSON object)',t:'json'},{k:'sort',l:'Sort order',t:'number'},{k:'published',l:'Published',t:'bool',def:true}],
+    head:['Slug','Title','Sort'],cols:r=>[`<b>${esc(r.slug)}</b>`,esc(r.title),esc(r.sort??'')]},
+  faq:{title:'FAQ',help:'Questions shown on the landing page. Use the arrows to reorder.',table:'faq',key:'id',up:'admin_upsert_faq',del:'admin_delete_faq',delArg:r=>({p_id:r.id}),toggle:'published',sortable:true,
+    fallback:c=>(c.faq||[]).map((x,i)=>({id:x.id,question:x.q??x.question,answer:x.a??x.answer,sort:x.sort??i,published:true})),
+    fields:[{k:'question',l:'Question',t:'text',req:1},{k:'answer',l:'Answer',t:'textarea',req:1},{k:'published',l:'Published',t:'bool',def:true}],
+    head:['Question','Answer'],cols:r=>[`<b>${esc(r.question)}</b>`,`<span class="mu">${esc(String(r.answer||'').slice(0,120))}${String(r.answer||'').length>120?'…':''}</span>`]},
+  interests:{title:'Interests & tags',help:'Tags people can pick on their profile. Keep them neutral and non-explicit.',table:'interests',key:'id',up:'admin_upsert_interest',del:'admin_delete_interest',delArg:r=>({p_id:r.id}),toggle:'active',sortable:true,
+    fallback:c=>(c.interests||[]).map(x=>typeof x==='string'?{label:x,active:true}:{...x,active:x.active??true}),
+    fields:[{k:'label',l:'Label',t:'text',req:1,max:40},{k:'category',l:'Category',t:'text'},{k:'sort',l:'Sort order',t:'number'},{k:'active',l:'Active',t:'bool',def:true}],
+    head:['Label','Category','Sort'],cols:r=>[`<b>${esc(r.label)}</b>`,esc(r.category),esc(r.sort??'')]},
+  prompts:{title:'Profile prompts',help:'Questions people can answer on their profile.',table:'profile_prompts',key:'id',up:'admin_upsert_prompt',del:'admin_delete_prompt',delArg:r=>({p_id:r.id}),toggle:'active',sortable:true,
+    fallback:c=>(c.prompts||[]).map(x=>typeof x==='string'?{prompt:x,active:true}:{...x,active:x.active??true}),
+    fields:[{k:'prompt',l:'Prompt',t:'text',req:1,max:140},{k:'sort',l:'Sort order',t:'number'},{k:'active',l:'Active',t:'bool',def:true}],
+    head:['Prompt','Sort'],cols:r=>[esc(r.prompt),esc(r.sort??'')]},
+  plans:{title:'Plans & prices (KES)',help:'What people can buy with M-Pesa. Prices are read by the payment function at checkout. Plans cannot be deleted (payment history refers to them); switch them off instead.',
+    table:'plans',key:'code',up:'admin_upsert_plan',toggle:'active',sortable:true,
+    fallback:c=>(c.plans||[]).map(x=>({...x,active:x.active??true})),
+    fields:[{k:'code',l:'Code (a-z, 0-9, _)',t:'text',req:1,pat:/^[a-z0-9_]{2,40}$/,keyOnly:1},{k:'name',l:'Name',t:'text',req:1},{k:'kind',l:'Kind',t:'select',opts:['chat_pass','tokens','boost','premium'],req:1},{k:'price_kes',l:'Price (KES)',t:'number',req:1,min:1},{k:'duration_hours',l:'Duration (hours, passes/boosts/premium)',t:'number'},{k:'tokens',l:'Tokens (token packs)',t:'number'},{k:'description',l:'Description',t:'textarea'},{k:'sort',l:'Sort order',t:'number'},{k:'active',l:'Active',t:'bool',def:true}],
+    validate:v=>{if(v.kind==='tokens'&&!(v.tokens>0))return'Token packs need a number of tokens';if(['chat_pass','premium'].includes(v.kind)&&!(v.duration_hours>0))return'Passes and premium need a duration in hours';return null},
+    head:['Plan','Kind','Price','Gives'],cols:r=>[`<b>${esc(r.name)}</b><div class="mu xs">${esc(r.code)}</div>`,`<span class="badge promo">${esc(r.kind)}</span>`,`<b>${kes(r.price_kes)}</b>`,esc([r.duration_hours?r.duration_hours+' h':'',r.tokens?r.tokens+' tokens':''].filter(Boolean).join(' · ')||'-')]},
+  ann:{title:'Announcements & banners',help:'Banners shown on the landing page and/or in the app between the start and end times. Leave times empty for "now" / "no end".',
+    list:'admin_list_announcements',key:'id',up:'admin_upsert_announcement',del:'admin_delete_announcement',delArg:r=>({p_id:r.id}),toggle:'active',
+    fields:[{k:'title',l:'Title',t:'text',req:1,max:120},{k:'body',l:'Body',t:'textarea'},{k:'level',l:'Level',t:'select',opts:['info','warn','promo'],req:1},{k:'audience',l:'Audience',t:'select',opts:['all','landing','app'],req:1},{k:'starts_at',l:'Starts',t:'datetime'},{k:'ends_at',l:'Ends',t:'datetime'},{k:'active',l:'Active',t:'bool',def:true}],
+    validate:v=>v.starts_at&&v.ends_at&&new Date(v.ends_at)<=new Date(v.starts_at)?'End must be after start':null,
+    head:['Title','Level / audience','Window','State'],cols:r=>{const now=Date.now(),live=r.active&&(!r.starts_at||new Date(r.starts_at)<=now)&&(!r.ends_at||new Date(r.ends_at)>now);
+      return [`<b>${esc(r.title)}</b><div class="mu xs">${esc(String(r.body||'').slice(0,90))}</div>`,`<span class="badge ${r.level==='warn'?'warn':r.level==='promo'?'promo':'mu'}">${esc(r.level)}</span> <span class="mu xs">${esc(r.audience)}</span>`,`<span class="xs">${r.starts_at?fmtD(r.starts_at):'now'} → ${r.ends_at?fmtD(r.ends_at):'no end'}</span>`,live?'<span class="badge">live</span>':(r.ends_at&&new Date(r.ends_at)<=now?'<span class="badge mu">ended</span>':r.active?'<span class="badge warn">scheduled</span>':'<span class="badge mu">off</span>')]}}
+};
+const crudRows={};
+async function crudView(name){const c=CRUD[name];let rows,partial=false;
+  let hiddenKept=0;
+  if(c.list){rows=asArr(await rpc(c.list))}else{const r=await readTable(c.table,c.fallback);rows=r.rows;partial=r.partial;
+    /* The public read policy hides switched-off rows; keep ones seen earlier this session so they can be switched back on. */
+    const prev=crudRows[name]||[];const have=new Set(rows.map(x=>String(x[c.key])));
+    prev.forEach(x=>{if(x[c.key]!=null&&!have.has(String(x[c.key]))){rows.push({...x,[c.toggle]:false});hiddenKept++}})}
+  if(c.sortable)rows.sort((a,b)=>(a.sort??1e9)-(b.sort??1e9)||String(a[c.key]).localeCompare(String(b[c.key])));
+  crudRows[name]=rows;
+  $('#main').innerHTML=`<div class="row sp wrap"><h2>${esc(c.title)} <span class="mu">(${rows.length})</span></h2><button class="btn sm" onclick="crudEdit('${name}',null)">+ Add</button></div><p class="mu xs" style="margin-bottom:10px">${esc(c.help)}</p>${!c.list?`<div class="warn">Switched-off items cannot be read back after a reload, so they drop out of this list. Copy the text somewhere before switching off anything you may want back later.${hiddenKept?' Showing '+hiddenKept+' switched-off item(s) from this session.':''}</div>`:''}${partial?'<div class="warn">Loaded from the public site config.</div>':''}
+  ${rows.length?`<div class="tw"><table class="t"><tr>${c.sortable?'<th style="width:60px">Order</th>':''}${c.head.map(h=>`<th>${esc(h)}</th>`).join('')}<th>${esc(c.toggle==='published'?'Published':'Active')}</th><th></th></tr>${rows.map((r,i)=>`<tr>${c.sortable?`<td><button class="btn g sm" ${i?'':'disabled'} onclick="crudMove('${name}',${i},-1)" aria-label="Up">↑</button> <button class="btn g sm" ${i<rows.length-1?'':'disabled'} onclick="crudMove('${name}',${i},1)" aria-label="Down">↓</button></td>`:''}${c.cols(r).map(x=>`<td>${x}</td>`).join('')}<td>${tog(r[c.toggle]!==false,`crudToggle('${name}',${i},this.checked)`)}</td><td style="white-space:nowrap"><button class="btn g sm" onclick="crudEdit('${name}',${i})">Edit</button>${c.del?` <button class="btn d sm" onclick="crudDel('${name}',${i})">Delete</button>`:''}</td></tr>`).join('')}</table></div>`:'<div class="empty">Nothing here yet. Add the first one.</div>'}`}
+function payload(c,r){const p={};c.fields.forEach(f=>{let v=r[f.k];if(f.t==='json'&&(v==null||typeof v!=='object'))v=v?safeJson(v):{};p[f.k]=v===undefined?null:v});if(c.key==='id'&&r.id!=null)p.id=r.id;return p}
+const safeJson=s=>{try{return JSON.parse(s)}catch(e){return{}}};
+window.crudEdit=(name,i)=>{const c=CRUD[name],r=i==null?{}:crudRows[name][i],isNew=i==null;
+  const fld=f=>{const v=r[f.k]??(isNew?f.def:undefined),id='f_'+f.k,ro=f.keyOnly&&!isNew?'disabled':'';
+    if(f.t==='bool')return `<label class="cb"><input type="checkbox" id="${id}" ${v!==false&&v!==undefined?'checked':''}> ${esc(f.l)}</label>`;
+    if(f.t==='textarea')return `<label for="${id}">${esc(f.l)}</label><textarea id="${id}" rows="5">${esc(v)}</textarea>`;
+    if(f.t==='json')return `<label for="${id}">${esc(f.l)}</label><textarea id="${id}" class="code" oninput="jsonCheck(this)">${esc(JSON.stringify(v&&typeof v==='object'?v:(v?safeJson(v):{}),null,2))}</textarea><div id="${id}_msg" class="mu xs" style="margin:-8px 0 12px">Valid JSON object.</div>`;
+    if(f.t==='select')return `<label for="${id}">${esc(f.l)}</label><select id="${id}">${f.opts.map(o=>`<option ${o===(v??f.opts[0])?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+    if(f.t==='datetime')return `<label for="${id}">${esc(f.l)}</label><input id="${id}" type="datetime-local" value="${esc(toLocalInput(v))}">`;
+    if(f.t==='number')return `<label for="${id}">${esc(f.l)}</label><input id="${id}" type="number" step="1" ${f.min!=null?`min="${f.min}"`:''} value="${esc(v??'')}">`;
+    return `<label for="${id}">${esc(f.l)}</label><input id="${id}" ${f.max?`maxlength="${f.max}"`:''} value="${esc(v??'')}" ${ro}>`};
+  const m=modal(`<h3>${isNew?'Add':'Edit'} · ${esc(c.title)}</h3><div style="margin-top:12px">${c.fields.map(fld).join('')}</div><div class="row"><button class="btn" id="crudSave">Save</button><button class="btn g" onclick="this.closest('.modal').remove()">Cancel</button></div>`);
+  m.querySelector('#crudSave').onclick=async()=>{const v=isNew?{}:{...r};let err=null;
+    for(const f of c.fields){const el=m.querySelector('#f_'+f.k);let x;
+      if(f.t==='bool')x=el.checked;else if(f.t==='number'){x=el.value===''?null:parseInt(el.value,10);if(x!=null&&isNaN(x))err=f.l+' must be a number'}
+      else if(f.t==='json'){try{x=JSON.parse(el.value||'{}');if(!x||typeof x!=='object'||Array.isArray(x))throw new Error('must be an object')}catch(e){err=f.l+': invalid JSON ('+e.message+')'}}
+      else if(f.t==='datetime')x=el.value?new Date(el.value).toISOString():null;else x=el.value.trim();
+      if(f.keyOnly&&!isNew)x=r[f.k];
+      if(f.req&&(x===''||x==null))err=f.l+' is required';
+      if(f.pat&&x&&!f.pat.test(x))err=f.l+' has invalid characters';
+      if(f.min!=null&&x!=null&&x<f.min)err=f.l+' must be at least '+f.min;
+      if(err){toast(err,true);el.classList.add('bad');return}v[f.k]=x}
+    if(c.validate){const e=c.validate(v);if(e)return toast(e,true)}
+    if(isNew&&c.sortable&&v.sort==null){const rows=crudRows[name];v.sort=((rows.length?Math.max(...rows.map(x=>x.sort||0)):0)+10)}
+    if(isNew&&c.key!=='id'&&crudRows[name].some(x=>x[c.key]===v[c.key]))return toast('That '+c.key+' already exists',true);
+    const res=await act(c.up,{p:payload(c,v)},isNew?'Added':'Saved');if(res!==undefined){m.remove();crudView(name)}}};
+window.jsonCheck=el=>{const msg=$('#'+el.id+'_msg');try{const x=JSON.parse(el.value||'{}');if(!x||typeof x!=='object'||Array.isArray(x))throw new Error('top level must be an object {…}');el.classList.remove('bad');msg.textContent='Valid JSON object.';msg.className='ok-tx xs';$('#crudSave')&&($('#crudSave').disabled=false)}catch(e){el.classList.add('bad');msg.textContent='Invalid JSON: '+e.message;msg.className='bad-tx xs';$('#crudSave')&&($('#crudSave').disabled=true)}msg.style.margin='-8px 0 12px'};
+window.crudToggle=async(name,i,v)=>{const c=CRUD[name],r={...crudRows[name][i],[c.toggle]:v};
+  if(!v&&name==='plans'&&!(await confirmBox('Switch off this plan?','People will no longer be able to buy "'+(r.name||r.code)+'". Existing purchases are not affected.',true,'Switch off')))return crudView(name);
+  const res=await act(c.up,{p:payload(c,r)},v?(c.toggle==='published'?'Published':'Activated'):(c.toggle==='published'?'Unpublished':'Deactivated'));if(res!==undefined)crudRows[name][i]=r;crudView(name)};
+window.crudDel=async(name,i)=>{const c=CRUD[name],r=crudRows[name][i];const label=r.title||r.question||r.label||r.prompt||r.slug||('#'+r.id);
+  if(!(await confirmBox('Delete this item?','"'+String(label).slice(0,80)+'" will be removed permanently. This cannot be undone.',true,'Delete')))return;
+  const res=await act(c.del,c.delArg(r),'Deleted');if(res!==undefined){crudRows[name]=crudRows[name].filter(x=>x!==r);crudView(name)}};
+window.crudMove=async(name,i,d)=>{const c=CRUD[name],rows=crudRows[name].slice(),j=i+d;if(j<0||j>=rows.length)return;[rows[i],rows[j]]=[rows[j],rows[i]];
+  const changed=[];rows.forEach((r,k)=>{const s=(k+1)*10;if(r.sort!==s){changed.push({...r,sort:s})}});
+  try{for(const r of changed){await rpc(c.up,{p:payload(c,r)})}ok('Order saved')}catch(e){}crudView(name)};
+
+/* ---------- LEGAL ---------- */
+let legalSlug='terms',legalDocs={};
+async function legalView(){const {rows,partial}=await readTable('legal_docs',c=>Object.entries(c.legal||{}).map(([slug,v])=>({slug,...v})));legalDocs={};rows.forEach(r=>legalDocs[r.slug]=r);
+  const d=legalDocs[legalSlug]||{slug:legalSlug,title:{terms:'Terms of Service',privacy:'Privacy Policy',guidelines:'Community Guidelines'}[legalSlug],body_md:''};
+  $('#main').innerHTML=`<h2>Legal documents</h2><p class="mu xs" style="margin-bottom:10px">Markdown supported: # headings, **bold**, *italic*, lists, [links](https://…). Saving bumps the version and the "last updated" date shown to users.</p>${partial?'<div class="warn">Loaded from the public site config.</div>':''}
+  <div>${['terms','privacy','guidelines'].map(s=>`<span class="pill ${s===legalSlug?'on':''}" onclick="legalSlug='${s}';legalView()">${s}</span>`).join('')}</div>
+  <div class="card"><div class="row sp wrap"><span class="mu xs">Version ${esc(d.version??'-')} · updated ${fmtD(d.updated_at)}</span><a class="xs" href="${legalSlug}.html" target="_blank" rel="noopener">Open public page ↗</a></div>
+  <label for="lgT">Title</label><input id="lgT" value="${esc(d.title)}" maxlength="120">
+  <div class="grid2"><div><label for="lgB">Markdown</label><textarea id="lgB" class="code" style="min-height:55dvh" oninput="$('#lgP').innerHTML=md(this.value)">${esc(d.body_md)}</textarea></div><div><label>Live preview</label><div class="preview-box md" id="lgP" style="margin-top:5px">${md(d.body_md)}</div></div></div>
+  <button class="btn" onclick="legalSave()">Save & publish</button></div>`}
+window.legalSave=async()=>{const t=$('#lgT').value.trim(),b=$('#lgB').value;if(!t)return toast('Title is required',true);if(b.trim().length<20)return toast('The document looks empty',true);
+  if(!(await confirmBox('Publish this '+legalSlug+' document?','It replaces the live text immediately and users will see the new version.',false,'Publish')))return;
+  const r=await act('admin_upsert_legal',{p_slug:legalSlug,p_title:t,p_body:b},'Published');if(r!==undefined)legalView()};
+
+/* ---------- BANNED WORDS ---------- */
+async function bannedView(){const l=asArr(await rpc('admin_list_banned'));l.sort((a,b)=>String(a.word).localeCompare(b.word));
+  $('#main').innerHTML=`<h2>Banned words <span class="mu">(${l.length})</span></h2><p class="mu xs" style="margin-bottom:10px">Checked server-side in messages and profile text. <b>block</b> stops the text from being saved; <b>flag</b> lets it through and marks it for review. Matching is case-insensitive. This list is never public.</p>
+  ${can('cms')?`<div class="card"><div class="row wrap"><input id="bwW" placeholder="Word or phrase" maxlength="60" style="flex:2;min-width:180px;margin:0" onkeydown="if(event.key==='Enter')bwAdd()"><select id="bwS" style="flex:1;min-width:110px;margin:0"><option>block</option><option>flag</option></select><button class="btn sm" onclick="bwAdd()">Add</button></div></div>`:''}
+  <input id="bwF" placeholder="Filter…" oninput="document.querySelectorAll('#bwT tr[data-w]').forEach(r=>r.style.display=r.dataset.w.includes(this.value.toLowerCase())?'':'none')">
+  ${l.length?`<div class="tw"><table class="t" id="bwT"><tr><th>Word</th><th>Severity</th><th></th></tr>${l.map(x=>`<tr data-w="${esc(String(x.word).toLowerCase())}"><td><b>${esc(x.word)}</b></td><td>${can('cms')?`<select onchange="bwSet(${ja(x.word)},this.value)" style="max-width:120px">${['block','flag'].map(o=>`<option ${o===x.severity?'selected':''}>${o}</option>`).join('')}</select>`:`<span class="badge ${x.severity==='block'?'bad':'warn'}">${esc(x.severity)}</span>`}</td><td>${can('cms')?`<button class="btn d sm" onclick="bwDel(${+x.id},${ja(x.word)})">Delete</button>`:''}</td></tr>`).join('')}</table></div>`:'<div class="empty">No banned words yet.</div>'}`}
+window.bwAdd=async()=>{const w=$('#bwW').value.trim().toLowerCase();if(w.length<2)return toast('Enter at least 2 characters',true);const r=await act('admin_upsert_banned',{p_word:w,p_severity:$('#bwS').value},'Added');if(r!==undefined)bannedView()};
+window.bwSet=async(w,s)=>{await act('admin_upsert_banned',{p_word:w,p_severity:s},'Severity updated')};
+window.bwDel=async(id,w)=>{if(!(await confirmBox('Remove "'+w+'"?','It will no longer be blocked or flagged.',true,'Remove')))return;const r=await act('admin_delete_banned',{p_id:id},'Removed');if(r!==undefined)bannedView()};
+
+/* ---------- FEATURE FLAGS ---------- */
+const FLAG_DEFAULTS={group_rooms:'Group rooms',calls:'Voice calls',video_calls:'Video calls',tonight_mode:'Tonight mode',freak_menu:'Freak Menu (private preferences)',albums:'Private albums',couples:'Couple profiles',proposals:'Proposals',boosts:'Boosts',premium:'Blend Plus',push:'Push notifications',waitlist:'Landing waitlist',verification:'Selfie verification'};
+let flagRows=[];
+async function flagsView(){const {rows,partial}=await readTable('feature_flags',c=>Object.entries(c.flags||{}).map(([key,enabled])=>({key,enabled:!!enabled,description:FLAG_DEFAULTS[key]||''})));flagRows=rows.sort((a,b)=>a.key.localeCompare(b.key));
+  $('#main').innerHTML=`<h2>Feature flags</h2><p class="mu xs" style="margin-bottom:10px">Switch features on or off for everyone, instantly. Pages hide switched-off features; the server still enforces its own rules.</p>${partial?'<div class="warn">Loaded from the public site config.</div>':''}
+  <div class="card">${flagRows.map((f,i)=>`<div class="switch"><div><b>${esc(f.key)}</b><div class="mu xs">${esc(f.description||FLAG_DEFAULTS[f.key]||'')}</div></div>${tog(f.enabled,`flagSet(${i},this.checked)`)}</div>`).join('')||'<p class="mu">No flags yet.</p>'}</div>
+  <div class="card"><h3>Add a flag</h3><div class="row wrap"><input id="ffK" placeholder="key (a-z, 0-9, _)" style="flex:1;min-width:160px;margin:0"><input id="ffD" placeholder="Description" style="flex:2;min-width:200px;margin:0"><button class="btn sm" onclick="flagAdd()">Add (off)</button></div></div>`}
+window.flagSet=async(i,v)=>{const f=flagRows[i];if(!v&&!(await confirmBox('Switch off "'+f.key+'"?','This takes effect for every user right away.',true,'Switch off')))return flagsView();
+  const r=await act('admin_set_feature',{p_key:f.key,p_enabled:v,p_desc:f.description||FLAG_DEFAULTS[f.key]||''},(v?'Enabled ':'Disabled ')+f.key);if(r!==undefined)f.enabled=v;flagsView()};
+window.flagAdd=async()=>{const k=$('#ffK').value.trim();if(!/^[a-z0-9_]{2,40}$/.test(k))return toast('Key: 2-40 characters a-z, 0-9, _',true);if(flagRows.some(f=>f.key===k))return toast('That flag exists',true);
+  const r=await act('admin_set_feature',{p_key:k,p_enabled:false,p_desc:$('#ffD').value.trim()},'Flag added');if(r!==undefined)flagsView()};
+
+/* ---------- THEME ---------- */
+const THEME_DEF={theme_bg:['#12070b','Background'],theme_bg2:['#1c0a12','Background 2 (bars, inputs)'],theme_card:['#24101a','Cards'],theme_line:['#3a1a28','Borders'],theme_tx:['#fbeff2','Text'],theme_mu:['#c4a3ad','Muted text'],theme_a:['#e23a5e','Primary (crimson)'],theme_b:['#ff8fa3','Secondary (blush)'],theme_c:['#7a1131','Deep accent (wine)'],theme_amber:['#f2b56b','Highlight (amber)']};
+let themeVals={},themeSaved={};
+const HEX=/^#[0-9a-fA-F]{6}$/;
+async function themeView(){const l=await settingsList();themeSaved={};l.forEach(s=>{if(THEME_DEF[s.key])themeSaved[s.key]=s.value});themeVals={};Object.keys(THEME_DEF).forEach(k=>themeVals[k]=HEX.test(themeSaved[k]||'')?themeSaved[k]:THEME_DEF[k][0]);
+  $('#main').innerHTML=`<h2>Theme colours</h2><p class="mu xs" style="margin-bottom:10px">Every page reads these at load time and falls back to the built-in palette. Keep text readable: check the preview for contrast before saving.</p>
+  <div class="grid2"><div class="card">${Object.entries(THEME_DEF).map(([k,[d,l]])=>`<div class="switch"><div><b>${esc(l)}</b><div class="mu xs">${k} · default ${d}</div></div><div class="row"><input type="color" value="${themeVals[k]}" oninput="themeSet('${k}',this.value,true)"><input id="hx_${k}" value="${themeVals[k]}" maxlength="7" style="width:92px;margin:0" oninput="themeSet('${k}',this.value,false)"></div></div>`).join('')}
+  <div class="row wrap" style="margin-top:14px"><button class="btn" onclick="themeSave()">Save changes</button><button class="btn g" onclick="themeReset()">Reset to defaults</button></div></div>
+  <div><label>Live preview</label><div id="thP" style="margin-top:5px"></div></div></div>`;themePreview()}
+window.themeSet=(k,v,fromPicker)=>{if(fromPicker)$('#hx_'+k).value=v;const el=$('#hx_'+k);if(!HEX.test(v)){el.classList.add('bad');return}el.classList.remove('bad');themeVals[k]=v.toLowerCase();if(!fromPicker){const p=el.previousElementSibling;if(p)p.value=v}themePreview()};
+function themePreview(){const v=themeVals;const st=`--bg:${v.theme_bg};--bg2:${v.theme_bg2};--card:${v.theme_card};--line:${v.theme_line};--tx:${v.theme_tx};--mu:${v.theme_mu};--a:${v.theme_a};--b:${v.theme_b};--c:${v.theme_c};--amber:${v.theme_amber};--grad:linear-gradient(120deg,${v.theme_a},${v.theme_b} 55%,${v.theme_amber});`;
+  $('#thP').innerHTML=`<div style="${st}background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:var(--r);padding:16px"><div style="background:var(--bg2);border-bottom:1px solid var(--line);margin:-16px -16px 14px;padding:12px 16px;border-radius:var(--r) var(--r) 0 0" class="logo"><i></i>blend</div><h2 class="grad">Find your blend</h2><p style="color:var(--mu);margin:6px 0 12px;font-size:.9rem">Consent-first. 18+ only. Muted text sits here.</p><div class="card"><b>Amani, 27</b> <span class="badge">✓ verified</span><p style="color:var(--mu);font-size:.85rem;margin-top:4px">Card surface with a border.</p><div class="row" style="margin-top:10px"><button class="btn sm">Primary</button><button class="btn g sm">Secondary</button><span class="badge warn">amber</span></div></div><input placeholder="Input field" style="margin:0"><div class="row" style="margin-top:12px;gap:6px">${Object.keys(THEME_DEF).map(k=>`<span class="swatch" title="${k}" style="background:${v[k]}"></span>`).join('')}</div></div>`}
+window.themeSave=async()=>{const changed=Object.keys(THEME_DEF).filter(k=>themeVals[k]!==(themeSaved[k]||THEME_DEF[k][0])||!(k in themeSaved));if(Object.values(themeVals).some(v=>!HEX.test(v)))return toast('Fix the invalid colour first',true);
+  if(!changed.length)return toast('No changes');try{for(const k of changed)await rpc('admin_upsert_setting',{p_key:k,p_value:themeVals[k],p_public:true});ok('Theme saved ('+changed.length+')')}catch(e){}themeView()};
+window.themeReset=async()=>{if(!(await confirmBox('Reset all theme colours?','Every page goes back to the default crimson palette.',true,'Reset')))return;try{for(const k of Object.keys(THEME_DEF))await rpc('admin_upsert_setting',{p_key:k,p_value:THEME_DEF[k][0],p_public:true});ok('Theme reset')}catch(e){}themeView()};
+
+/* ---------- GENERAL SETTINGS ---------- */
+const SET_INFO={chat_paywall:['on / off: require a chat pass to message','onoff'],pass_kes:['Legacy 24h chat pass price (KES); plans take precedence','num'],audio_rate:['Tokens per minute, voice call','num'],video_rate:['Tokens per minute, video call','num'],call_audio_rate:['Tokens per minute, voice call (public display)','num'],call_video_rate:['Tokens per minute, video call (public display)','num'],group_audio_rate:['Tokens per minute, group voice','num'],group_video_rate:['Tokens per minute, group video','num'],daily_free_tokens:['Free tokens granted per day','num'],free_token_cap:['Max free tokens a person can hold','num'],free_daily_openers:['Free first messages per day without a pass','num'],boost_cost_tokens:['Tokens per boost','num'],boost_minutes:['Boost length in minutes','num'],couples_require_verified:['on / off: couple profiles need verification','onoff'],min_age:['Minimum age (do not go below 18)','num'],tonight_max_hours:['Max hours a Tonight post stays up','num'],site_name:['Site name',''],tagline:['Tagline',''],support_email:['Support email address','']};
+let setRows=[];
+async function settingsView(){const l=await settingsList();setRows=l.filter(s=>!s.key.startsWith('theme_')&&!s.key.startsWith('secret_flag_')).sort((a,b)=>a.key.localeCompare(b.key));
+  $('#main').innerHTML=`<h2>General settings</h2><p class="mu xs" style="margin-bottom:10px">Key/value settings read by the app and the database. <b>Public</b> settings are sent to every visitor, so never put anything private there. Colours live in <a href="#/theme" onclick="go('theme');return false">Theme</a>; payment keys live in <a href="#/secrets" onclick="go('secrets');return false">Secrets</a>.</p>
+  <input placeholder="Filter…" oninput="document.querySelectorAll('#stT tr[data-k]').forEach(r=>r.style.display=r.dataset.k.includes(this.value.toLowerCase())?'':'none')">
+  <div class="tw"><table class="t" id="stT"><tr><th>Key</th><th>Value</th><th>Public</th><th></th></tr>${setRows.map((s,i)=>{const inf=SET_INFO[s.key]||['',''];return `<tr data-k="${esc(s.key)}"><td><b>${esc(s.key)}</b><div class="mu xs">${esc(inf[0])}</div></td><td>${inf[1]==='onoff'?`<select id="sv_${i}">${['off','on'].map(o=>`<option ${o===s.value?'selected':''}>${o}</option>`).join('')}</select>`:`<input id="sv_${i}" value="${esc(s.value)}" ${inf[1]==='num'?'inputmode="numeric"':''}>`}</td><td><input type="checkbox" id="sp_${i}" ${s.is_public?'checked':''}></td><td><button class="btn sm" onclick="setSave(${i})">Save</button></td></tr>`}).join('')||'<tr><td colspan="4" class="mu">No settings.</td></tr>'}</table></div>
+  <div class="card" style="margin-top:14px"><h3>Add a setting</h3><div class="row wrap"><input id="nsK" placeholder="key (a-z, 0-9, _)" style="flex:1;min-width:150px;margin:0"><input id="nsV" placeholder="value" style="flex:2;min-width:180px;margin:0"><label class="cb" style="margin:0"><input type="checkbox" id="nsP"> Public</label><button class="btn sm" onclick="setAdd()">Add</button></div></div>`}
+window.setSave=async i=>{const s=setRows[i],v=$('#sv_'+i).value.trim(),p=$('#sp_'+i).checked,inf=SET_INFO[s.key]||[];
+  if(inf[1]==='num'&&!/^\d+$/.test(v))return toast(s.key+' must be a whole number',true);
+  if(s.key==='min_age'&&+v<18)return toast('Minimum age cannot be below 18',true);
+  if(s.key==='chat_paywall'&&v!==s.value&&!(await confirmBox(v==='on'?'Turn the chat paywall ON?':'Turn the chat paywall OFF?',v==='on'?'People without a chat pass will be limited to free openers right away.':'Everyone can chat for free right away.',v==='on','Yes, switch '+v)))return;
+  if(p&&!s.is_public&&!(await confirmBox('Make "'+s.key+'" public?','Its value will be sent to every visitor of the site.',true,'Make public')))return;
+  const r=await act('admin_upsert_setting',{p_key:s.key,p_value:v,p_public:p},'Saved '+s.key);if(r!==undefined){s.value=v;s.is_public=p}};
+window.setAdd=async()=>{const k=$('#nsK').value.trim(),v=$('#nsV').value.trim();if(!/^[a-z0-9_]{2,60}$/.test(k))return toast('Key: 2-60 characters a-z, 0-9, _',true);
+  if(k.startsWith('secret_')||/key|secret|token|passkey|password/.test(k))return toast('Never store secrets here. Use supabase secrets set (see Secrets).',true);
+  if(setRows.some(s=>s.key===k))return toast('That key exists; edit it in the table',true);const r=await act('admin_upsert_setting',{p_key:k,p_value:v,p_public:$('#nsP').checked},'Added');if(r!==undefined)settingsView()};
+
+/* ---------- SECRETS STATUS (read-only, never inputs) ---------- */
+async function secretsView(){let s={};let err='';try{s=await rpcQuiet('admin_secret_status')||{}}catch(e){err=e.message}
+  const items=[['daraja','M-Pesa (Daraja)','pay-start / pay-callback','supabase secrets set DARAJA_KEY=… DARAJA_SECRET=… DARAJA_SHORTCODE=… DARAJA_PASSKEY=… DARAJA_ENV=production CALLBACK_SECRET=…','Optional: DARAJA_PARTYB, DARAJA_TXN_TYPE (till numbers). Then redeploy: supabase functions deploy pay-start pay-callback'],
+    ['sightengine','Sightengine (photo scanning)','moderate-media','supabase secrets set SIGHTENGINE_USER=… SIGHTENGINE_SECRET=… WEBHOOK_SECRET=…','Then redeploy: supabase functions deploy moderate-media'],
+    ['vapid','Web push (VAPID)','push-notify','supabase secrets set VAPID_PUBLIC=… VAPID_PRIVATE=… VAPID_SUBJECT=mailto:you@example.com','Generate a pair with: npx web-push generate-vapid-keys. Put the public key in config.js (vapidPublic). Then redeploy: supabase functions deploy push-notify']];
+  $('#main').innerHTML=`<h2>Secrets status</h2><p class="mu xs" style="margin-bottom:10px">API keys are never typed into this console or stored in the database. Set them from your computer with the Supabase CLI. Each function reports "seen" the first time it starts with its keys present.</p>${err?`<div class="err-box">${esc(err)}</div>`:''}
+  ${items.map(([k,name,fn,cmd,extra])=>`<div class="card"><div class="row sp"><h3>${esc(name)}</h3>${s[k]?'<span class="badge">✓ configured</span>':'<span class="badge warn">not seen yet</span>'}</div>${s.seen_at&&s.seen_at[k]?`<p class="mu xs">Last seen ${fmtD(s.seen_at[k])}</p>`:''}<p class="mu xs">Used by: ${esc(fn)}</p><pre class="cmd">${esc(cmd)}</pre><p class="mu xs">${esc(extra)}</p></div>`).join('')}
+  <div class="warn">"Not seen yet" can also mean the function has not run since its keys were set. Trigger it once (e.g. a test payment) and refresh.</div>`}
+
+/* ---------- MODERATION: REPORTS ---------- */
+const SEV=['Critical','High','Normal'];
+async function reportsView(){const list=await rpc('admin_reports')||[];navCounts.reports_open=list.length;drawNav();
+  $('#main').innerHTML=`<h2>Open reports (${list.length})</h2><p class="mu xs" style="margin-bottom:10px">Critical: act immediately. Suspected minors and credible threats may need to be escalated to authorities under local law.</p>`+(list.length?list.map(r=>`<div class="card"><div class="row sp"><b>${esc(r.reported_name)}${r.reported_banned?' <span class="badge bad">banned</span>':''}</b><span class="badge ${r.severity===0?'bad':r.severity===1?'warn':'mu'}">${SEV[r.severity]||'Normal'}</span></div><div class="mu xs">${esc(r.category)} · ${fmtD(r.created_at)} · ${r.total_against} report(s) against this user</div>${r.details?`<p style="margin:8px 0">${esc(r.details)}</p>`:''}<div class="row wrap" style="margin-top:8px"><button class="btn g sm" onclick="ev(${+r.id})">Evidence</button>${can('account_view')?`<button class="btn g sm" onclick="acct360(${ja(r.reported_id)})">Account 360</button>`:''}<button class="btn g sm" onclick="ra(${+r.id},'warn')">Warn</button><button class="btn g sm" onclick="ra(${+r.id},'dismiss')">Dismiss</button><button class="btn d sm" onclick="ra(${+r.id},'ban')">Ban user</button></div></div>`).join(''):'<div class="empty">No open reports 🎉</div>')}
+window.ev=async id=>{let l;try{l=await rpc('admin_report_evidence',{rid:id})||[]}catch(e){return}modal(`<h3>Evidence snapshot</h3><p class="mu xs">The last messages at the time of the report. Deleted automatically after 90 days. Photos appear only as [photo].</p>${l.length?l.map(x=>`<div class="switch" style="display:block"><b>${esc(x.sender_name)}</b> <span class="mu xs">${x.msg_at?fmtD(x.msg_at):''}</span><div>${esc(x.body)}</div></div>`).join(''):'<p class="mu">No snapshot attached.</p>'}`)};
+window.ra=async(id,a)=>{const t={ban:['Ban this user?','They lose access immediately. They can appeal.',true],warn:['Warn this user?','The report is closed as warned.',false],dismiss:['Dismiss this report?','No action is taken against the user.',false]}[a];
+  if(!(await confirmBox(t[0],t[1],t[2],a==='ban'?'Ban':a==='warn'?'Warn':'Dismiss')))return;const r=await act('admin_report_action',{rid:id,act:a},a==='ban'?'User banned':a==='warn'?'Warned':'Dismissed');if(r!==undefined)reportsView()};
+
+/* ---------- USERS ---------- */
+let lastQ='';
+async function usersView(){$('#main').innerHTML=`<h2>Users</h2><div class="row"><input id="q" placeholder="Search by display name" value="${esc(lastQ)}" style="margin:0" onkeydown="if(event.key==='Enter')findUsers()"><button class="btn" onclick="findUsers()">Search</button></div>${can('moderate')?'':'<p class="mu xs" style="margin-top:8px">Searching needs the moderate permission. You can still open accounts linked from other sections.</p>'}<div id="ul" style="margin-top:14px"></div>`;if(lastQ)findUsers()}
+window.findUsers=async()=>{lastQ=$('#q').value.trim();if(!lastQ)return toast('Type a name',true);let l;try{l=await rpc('admin_find',{q:lastQ})||[]}catch(e){return}
+  $('#ul').innerHTML=l.length?l.map(u=>`<div class="card"><div class="row sp wrap"><b>${esc(u.name)}</b><span>${u.verified?'<span class="badge">✓ verified</span> ':''}${u.banned?'<span class="badge bad">banned</span>':''}</span></div><div class="mu xs">Joined ${fmtDay(u.created_at)}</div><div class="row wrap" style="margin-top:8px">${can('account_view')?`<button class="btn sm" onclick="acct360(${ja(u.id)})">Account 360</button>`:''}${can('verify')?`<button class="btn g sm" onclick="fl(${ja(u.id)},'verified',${!u.verified})">${u.verified?'Remove badge':'Verify'}</button>`:''}${can('ban')?`<button class="btn ${u.banned?'g':'d'} sm" onclick="fl(${ja(u.id)},'banned',${!u.banned})">${u.banned?'Unban':'Ban'}</button>`:''}</div></div>`).join(''):'<div class="empty">No users found</div>'};
+async function setFlag(id,f,v){const t=f==='banned'?(v?['Ban this account?','They lose access immediately.',true,'Ban']:['Unban this account?','They regain access immediately.',false,'Unban']):(v?['Verify this account?','They get the verified badge.',false,'Verify']:['Remove the verified badge?','The badge disappears from their profile.',true,'Remove']);
+  if(!(await confirmBox(...t)))return false;return (await act('admin_set_flag',{uid:id,flag:f,v},f==='banned'?(v?'Banned':'Unbanned'):(v?'Verified':'Badge removed')))!==undefined}
+window.fl=async(id,f,v)=>{if(await setFlag(id,f,v))findUsers()};
+
+/* ---------- VERIFICATION QUEUE ---------- */
+let verStatus='pending',verRows=[];
+async function verifyView(){verRows=asArr(await rpc('admin_verifications',{p_status:verStatus}));if(verStatus==='pending'){navCounts.verifications_pending=verRows.length;drawNav()}
+  $('#main').innerHTML=`<h2>Verification</h2><p class="mu xs" style="margin-bottom:10px">Compare the selfie with the profile photos and check the requested gesture. Approve only when it is clearly the same adult. Opening a selfie is logged.</p><div>${['pending','approved','rejected'].map(s=>`<span class="pill ${s===verStatus?'on':''}" onclick="verStatus='${s}';verifyView()">${s}</span>`).join('')}</div>`+
+  (verRows.length?verRows.map((v,i)=>`<div class="card"><div class="row sp wrap"><b>${esc(v.name||v.display_name||String(v.user_id).slice(0,8))}</b><span class="badge ${v.status==='approved'?'':v.status==='rejected'?'bad':'warn'}">${esc(v.status)}</span></div><div class="mu xs">Requested ${fmtD(v.created_at)}${v.gesture?' · gesture: <b>'+esc(v.gesture)+'</b>':''}${v.decided_at?' · decided '+fmtD(v.decided_at):''}${v.reason?' · '+esc(v.reason):''}</div><div id="vimg_${i}" style="margin-top:8px"></div><div class="row wrap" style="margin-top:8px"><button class="btn g sm" onclick="verSelfie(${i})">View selfie</button>${can('account_view')?`<button class="btn g sm" onclick="acct360(${ja(v.user_id)})">Account 360</button>`:''}${v.status==='pending'?`<button class="btn sm" onclick="verDecide(${i},true)">Approve</button><button class="btn d sm" onclick="verDecide(${i},false)">Reject</button>`:''}</div></div>`).join(''):`<div class="empty">No ${verStatus} requests${verStatus==='pending'?' 🎉':''}</div>`)}
+window.verSelfie=async i=>{const v=verRows[i];if(!v.selfie_path)return toast('No selfie attached',true);const items=[{bucket:'verifications',path:v.selfie_path}];
+  if(v.profile_photo&&can('media_view'))items.push({bucket:'photos',path:v.profile_photo});
+  const m=await signMedia(items,'verification review #'+v.id,'view');const wm=`<div class="wm">${Array(10).fill(`<span>${esc((user.email||'staff').split('@')[0])}</span>`).join('')}</div>`;
+  const fig=(url,cap)=>`<div><div class="mu xs" style="margin-bottom:4px">${cap}</div><div style="position:relative"><img src="${url}" class="media-img" alt="${cap}" style="pointer-events:none">${wm}</div></div>`;
+  const parts=[];if(m[v.selfie_path])parts.push(fig(m[v.selfie_path],'Verification selfie'));if(v.profile_photo&&m[v.profile_photo])parts.push(fig(m[v.profile_photo],'Main profile photo'));
+  if(parts.length)$('#vimg_'+i).innerHTML=`<div class="grid2" style="max-width:640px">${parts.join('')}</div>`};
+window.verDecide=async(i,okv)=>{const v=verRows[i];let reason='';
+  if(okv){if(!(await confirmBox('Approve verification?','The account gets the verified badge.',false,'Approve')))return}
+  else{reason=await askReason('Rejecting a verification request. The reason is shown to the user');if(!reason)return}
+  const r=await act('admin_decide_verification',{p_id:+v.id,p_ok:okv,p_reason:reason},okv?'Approved':'Rejected');if(r!==undefined)verifyView()};
+
+/* ---------- MEDIA REVIEW ---------- */
+let mediaTab='photos';
+const scanTxt=s=>s?`<div class="mu xs">Scan: explicit ${Math.round(Math.max(s.sexual_activity||0,s.sexual_display||0,s.erotica||0)*100)}% · very suggestive ${Math.round((s.very_suggestive||0)*100)}% · suggestive ${Math.round((s.suggestive||0)*100)}%</div>`:'<div class="mu xs">Not scanned (no automated result)</div>';
+async function mediaView(){const isP=mediaTab==='photos';const list=await rpc(isP?'admin_photos':'admin_chat_media')||[];let urls={};
+  if(list.length)urls=await signMedia(list.slice(0,30).map(x=>({bucket:isP?'photos':'chat',path:x.path})),'moderation queue','view');
+  $('#main').innerHTML=`<h2>Media review</h2><div>${[['photos','Profile photos'],['chat','Chat photos']].map(p=>`<span class="pill ${p[0]===mediaTab?'on':''}" onclick="mediaTab='${p[0]}';mediaView()">${p[1]}</span>`).join('')}</div><p class="mu xs" style="margin-bottom:10px">${isP?'Approve only clear, non-explicit photos of an adult. Reject anything suspicious, any possible minor, or someone else\'s photos.':'Held back by the automated scan or waiting for a scan. Approve to deliver to the recipient, reject to block.'} ${list.length>30?'Showing the first 30.':''}</p>`+
+  (list.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">${list.slice(0,30).map(x=>`<div class="card" style="margin:0"><img src="${urls[x.path]||''}" class="media-img" style="${isP?'':'object-fit:contain'}" alt=""><div class="row sp" style="margin:8px 0"><b>${isP?'':'From '}${esc(x.name)}</b><span class="mu xs">${fmtD(x.created_at)}</span></div>${scanTxt(x.scan)}<div class="row" style="margin-top:8px"><button class="btn sm" onclick="mrv(${+x.id},true)">Approve</button><button class="btn d sm" onclick="mrv(${+x.id},false)">Reject</button></div></div>`).join('')}</div>`:'<div class="empty">Queue is empty 🎉</div>')}
+window.mrv=async(id,okv)=>{if(!okv&&!(await confirmBox('Reject this photo?','It will be blocked and not shown.',true,'Reject')))return;
+  const r=mediaTab==='photos'?await act('admin_review_photo',{pid:id,approve:okv},okv?'Approved':'Rejected'):await act('admin_review_chat_media',{mid:id,approve:okv},okv?'Delivered':'Blocked');if(r!==undefined)mediaView()};
+
+/* ---------- APPEALS ---------- */
+async function appealsView(){const l=await rpc('admin_appeals')||[];$('#main').innerHTML=`<h2>Appeals (${l.length})</h2><p class="mu xs" style="margin-bottom:10px">Read the account's history in Account 360 first. Overturning an account appeal lifts the ban. Owners can add a token refund.</p>`+(l.length?l.map(a=>`<div class="card"><div class="row sp"><b>${esc(a.name)}</b><span class="badge mu">${esc(a.kind)}${a.banned?' · banned':''}</span></div><div class="mu xs">${fmtD(a.created_at)}${a.ref?' · '+esc(a.ref):''}</div><p style="margin:8px 0">${esc(a.message)}</p><div class="row wrap">${can('account_view')?`<button class="btn g sm" onclick="acct360(${ja(a.user_id)})">Account 360</button>`:''}<button class="btn sm" onclick="decideAppeal(${+a.id},'overturned')">Overturn</button><button class="btn d sm" onclick="decideAppeal(${+a.id},'upheld')">Uphold</button></div></div>`).join(''):'<div class="empty">No open appeals 🎉</div>')}
+window.decideAppeal=async(id,dec)=>{const note=await askReason((dec==='overturned'?'Overturning':'Upholding')+' this appeal. This reply is shown to the user');if(!note)return;let refund=0;
+  if(dec==='overturned'&&can('refund')){refund=await new Promise(res=>{const m=modal(`<h3>Refund tokens?</h3><p class="mu xs">Optional. Enter 0 for no refund.</p><input id="rfN" type="number" min="0" value="0"><div class="row"><button class="btn" data-y>Continue</button></div>`);m.querySelector('[data-y]').onclick=()=>{const n=Math.max(0,parseInt(m.querySelector('#rfN').value||'0',10)||0);m.remove();res(n)}})}
+  const r=await act('admin_decide_appeal',{p_id:id,p_decision:dec,p_note:note,p_refund:refund},'Decision saved');if(r!==undefined)appealsView()};
+
+/* ---------- RISK LINKS ---------- */
+async function riskView(){$('#main').innerHTML=`<h2>Risk links</h2><p class="mu xs" style="margin-bottom:10px">Find accounts that share a device or network with someone. A shared network (a café, a family) is only a hint; a shared device with a banned account is stronger. Each lookup is audited.</p><div class="row"><input id="rq" placeholder="${can('moderate')?'Display name or account ID':'Account ID (UUID)'}" style="margin:0" onkeydown="if(event.key==='Enter')riskFind()"><button class="btn" onclick="riskFind()">Look up</button></div><div id="rres" style="margin-top:14px"></div>`}
+window.riskFind=async()=>{const q=$('#rq').value.trim();if(!q)return;if(/^[0-9a-f-]{36}$/i.test(q))return riskLinks(q,q.slice(0,8));if(!can('moderate'))return toast('Enter an account ID',true);
+  let l;try{l=await rpc('admin_find',{q})||[]}catch(e){return}$('#rres').innerHTML=l.length?l.map(u=>`<div class="card row sp"><b>${esc(u.name)}${u.banned?' <span class="badge bad">banned</span>':''}</b><button class="btn g sm" onclick="riskLinks(${ja(u.id)},${ja(u.name)})">Linked accounts</button></div>`).join(''):'<div class="empty">No users found</div>'};
+window.riskLinks=async(id,name)=>{let l;try{l=await rpc('admin_risk_links',{target:id})||[]}catch(e){return}
+  $('#rres').innerHTML=`<h3>Linked to ${esc(name)}</h3>`+(l.length?`<div class="tw"><table class="t"><tr><th>Account</th><th>Link</th><th>Banned</th><th>Last seen</th><th></th></tr>${l.map(x=>`<tr><td>${esc(x.other_name)}</td><td><span class="badge ${x.link==='same device'?'bad':'warn'}">${esc(x.link)}</span></td><td>${x.other_banned?'<span class="bad-tx">yes</span>':'no'}</td><td>${fmtDay(x.last_seen)}</td><td>${can('account_view')?`<button class="btn g sm" onclick="acct360(${ja(x.other_id)})">Open</button>`:''}</td></tr>`).join('')}</table></div>`:'<p class="mu">No linked accounts found.</p>')};
+
+/* ---------- PAYMENTS ---------- */
+let payStatus='',payLimit=200;
+async function paymentsView(){const l=asArr(await rpc('admin_payments',{p_limit:payLimit,p_status:payStatus||null}));
+  const paid=l.filter(p=>p.status==='paid'),total=paid.reduce((s,p)=>s+(+p.amount||0),0);
+  $('#main').innerHTML=`<h2>Payments</h2><p class="mu xs" style="margin-bottom:10px">M-Pesa payments, newest first. Phone numbers are masked. Use Account 360 → Activity for a single person's wallet.</p>
+  <div class="row wrap"><div>${[['','All'],['paid','Paid'],['pending','Pending'],['failed','Failed'],['refunded','Refunded']].map(s=>`<span class="pill ${s[0]===payStatus?'on':''}" onclick="payStatus='${s[0]}';paymentsView()">${s[1]}</span>`).join('')}</div><select style="width:auto;margin:0 0 8px" onchange="payLimit=+this.value;paymentsView()">${[50,200,500,1000].map(n=>`<option ${n===payLimit?'selected':''} value="${n}">Last ${n}</option>`).join('')}</select></div>
+  <div class="grid"><div class="card stat" style="margin:0"><div class="mu xs">Shown</div><div class="n">${l.length}</div></div><div class="card stat" style="margin:0"><div class="mu xs">Paid in view</div><div class="n">${kes(total)}</div></div></div>
+  ${l.length?`<div class="tw"><table class="t"><tr><th>When</th><th>Who</th><th>What</th><th>KSh</th><th>Status</th><th>Phone</th><th>Receipt</th></tr>${l.map(p=>`<tr><td>${fmtD(p.created_at)}</td><td>${esc(p.name||p.user_name||'')}${p.user_id&&can('account_view')?` <a href="#" onclick="acct360(${ja(p.user_id)});return false" class="xs">360</a>`:''}</td><td>${esc(p.plan_code||p.plan||p.purpose||'')}</td><td>${esc(p.amount)}</td><td><span class="badge ${p.status==='paid'?'':p.status==='pending'?'warn':p.status==='refunded'?'mu':'bad'}">${esc(p.status)}</span>${p.result_desc&&p.status!=='paid'?`<div class="mu xs">${esc(String(p.result_desc).slice(0,60))}</div>`:''}</td><td>${maskPhone(p.phone)}</td><td class="xs">${esc(p.receipt||'-')}</td></tr>`).join('')}</table></div>`:'<div class="empty">No payments.</div>'}`}
+
+/* ---------- WAITLIST ---------- */
+let waitRows=[];
+async function waitlistView(){waitRows=asArr(await rpc('admin_waitlist'));
+  $('#main').innerHTML=`<div class="row sp wrap"><h2>Waitlist <span class="mu">(${waitRows.length})</span></h2><button class="btn sm" onclick="waitCsv()" ${waitRows.length?'':'disabled'}>Export CSV</button></div><p class="mu xs" style="margin-bottom:10px">People who joined from the landing page. Email them only about the launch they signed up for.</p>
+  <input placeholder="Filter by email or city…" oninput="document.querySelectorAll('#wlT tr[data-s]').forEach(r=>r.style.display=r.dataset.s.includes(this.value.toLowerCase())?'':'none')">
+  ${waitRows.length?`<div class="tw"><table class="t" id="wlT"><tr><th>Email</th><th>City</th><th>Joined</th></tr>${waitRows.map(w=>`<tr data-s="${esc((String(w.email||'')+' '+String(w.city||'')).toLowerCase())}"><td>${esc(w.email)}</td><td>${esc(w.city||'-')}</td><td>${fmtD(w.created_at)}</td></tr>`).join('')}</table></div>`:'<div class="empty">Nobody yet.</div>'}`}
+const csvCell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+window.waitCsv=()=>{const rows=[['email','city','created_at'],...waitRows.map(w=>[w.email,w.city,w.created_at])];const b=new Blob(['\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='blend-waitlist-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);ok('CSV downloaded')};
+
+/* ---------- STAFF ---------- */
+const ROLES=[['owner','Everything, including staff, refunds and settings'],['privacy_admin','All content, messages and evidence'],['moderator','Queues and reports; can ban and verify'],['editor','Site content (CMS) only'],['support','Basic account info'],['finance','Wallets, payments and stats']];
+let staffRows=[];
+async function staffView(){staffRows=await rpc('admin_staff')||[];
+  $('#main').innerHTML=`<h2>Staff & roles</h2><div class="tw"><table class="t"><tr><th>Email</th><th>Role</th><th>Active</th><th></th></tr>${staffRows.map((x,i)=>`<tr><td>${esc(x.email)}</td><td>${esc(x.role)}</td><td>${x.active?'<span class="badge">active</span>':'<span class="badge mu">inactive</span>'}</td><td><button class="btn g sm" onclick="staffFill(${i})">Edit</button></td></tr>`).join('')||'<tr><td colspan="4" class="mu">No staff.</td></tr>'}</table></div>
+  <div class="card" style="margin-top:14px"><h3>Add or change</h3><p class="mu xs">The person must already have a Blend account and set up two-step sign-in.</p><input id="se" type="email" placeholder="Email"><select id="sr">${ROLES.map(r=>`<option value="${r[0]}">${r[0]} · ${esc(r[1])}</option>`).join('')}</select><label class="cb"><input type="checkbox" id="sa" checked> Active</label><button class="btn w" onclick="staffSave()">Save</button><p class="mu xs" style="margin-top:10px">Anyone can request 30-minute break-glass access for private content with a written reason; owners review every request in the audit log.</p></div>`}
+window.staffFill=i=>{const x=staffRows[i];$('#se').value=x.email||'';$('#sr').value=x.role;$('#sa').checked=!!x.active;$('#se').scrollIntoView({behavior:'smooth',block:'center'})};
+window.staffSave=async()=>{const em=$('#se').value.trim(),role=$('#sr').value,active=$('#sa').checked;if(!/^\S+@\S+\.\S+$/.test(em))return toast('Enter a valid email',true);
+  const ex=staffRows.find(x=>(x.email||'').toLowerCase()===em.toLowerCase());
+  if(!active&&!(await confirmBox('Deactivate '+em+'?','They lose all console access immediately.',true,'Deactivate')))return;
+  if(role==='owner'&&(!ex||ex.role!=='owner')&&!(await confirmBox('Make '+em+' an owner?','Owners can do everything, including managing staff and refunds.',true,'Make owner')))return;
+  if(ex&&ex.role==='owner'&&role!=='owner'&&!(await confirmBox('Remove owner role from '+em+'?','Make sure at least one other active owner remains.',true,'Change role')))return;
+  const r=await act('admin_set_staff',{p_email:em,p_role:role,p_active:active},'Staff saved');if(r!==undefined)staffView()};
+
+/* ---------- AUDIT ---------- */
+const auditTable=l=>`<div class="tw"><table class="t"><tr><th>When</th><th>Who</th><th>Action</th><th>Item</th><th>Reason</th></tr>${l.map(x=>`<tr data-s="${esc([x.actor_email,x.action,x.entity_type,x.entity_id,x.reason].join(' ').toLowerCase())}"><td>${fmtD(x.created_at)}</td><td>${esc(x.actor_email||'')}</td><td>${x.action==='anomaly'?'<span class="badge bad">anomaly</span>':esc(x.action)}</td><td>${esc((x.entity_type||'')+' '+String(x.entity_id||'').slice(0,18))}</td><td>${esc(x.reason||'')}</td></tr>`).join('')||'<tr><td colspan="5" class="mu">Nothing logged.</td></tr>'}</table></div>`;
+async function auditView(){const l=await rpc('admin_audit_recent',{lim:300})||[];$('#main').innerHTML=`<h2>Audit log</h2><p class="mu xs" style="margin-bottom:10px">Append-only, last 300 entries. Anomalies mean someone opened an unusual number of items in an hour.</p><input placeholder="Filter by person, action or reason…" oninput="document.querySelectorAll('#main tr[data-s]').forEach(r=>r.style.display=r.dataset.s.includes(this.value.toLowerCase())?'':'none')">${auditTable(l)}`}
+
+/* ---------- ACCOUNT 360 (audited, read-only unless stated) ---------- */
+async function signMedia(items,reason,purpose){try{const {data:{session}}=await sb.auth.getSession();const res=await fetch(CFG.url+'/functions/v1/admin-sign-media',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,apikey:CFG.key},body:JSON.stringify({items,reason,purpose})});const j=await res.json();const m={};(j.items||[]).forEach(x=>{if(x.url)m[x.path]=x.url;else if(x.error)toast(x.error,true)});if(j.error)toast(j.error,true);return m}catch(e){toast('Could not open media: '+e.message,true);return{}}}
+const kv=o=>`<div class="kv">${Object.entries(o).map(([k,v])=>`<b>${esc(k)}</b><span>${v===null||v===undefined||v===''?'<span class="mu">-</span>':esc(Array.isArray(v)?v.join(', '):typeof v==='boolean'?(v?'yes':'no'):v)}</span>`).join('')}</div>`;
+let a360Back='users';
+window.acct360=async id=>{if(!can('account_view'))return toast('Your role cannot open Account 360',true);a360Back=tab==='a360'?a360Back:tab;cur=id;a360='overview';acc=null;tab='a360';drawNav();window.scrollTo(0,0);await a360Render()};
+async function a360Render(){
+  const pills=[['overview','Overview'],['media','Media'],['activity','Activity'],['actions','Staff actions']];
+  $('#main').innerHTML=`<p><a href="#" class="mu" onclick="go(${ja(a360Back)});return false">← Back</a></p><h2>Account 360</h2><p class="mu xs" style="margin-bottom:8px">Viewing here does not notify the user, update their activity, or change anything. Every view is logged.</p><div>${pills.map(p=>`<span class="pill ${a360===p[0]?'on':''}" onclick="a360='${p[0]}';a360Render()">${p[1]}</span>`).join('')}</div><div id="a3"><div class="empty"><span class="spin"></span></div></div>`;
+  try{await ({overview:a3Overview,media:a3Media,activity:a3Activity,actions:a3Actions})[a360]()}catch(e){$('#a3').innerHTML=`<div class="err-box">${esc(e.message||e)}</div>`}}
+async function a3Overview(){const d=await rpc('admin_account_details',{target:cur,reason:''});acc=d;
+  $('#a3').innerHTML=`<div class="card"><h3>${esc(d.name)}, ${esc(d.age)} ${d.verified?'<span class="badge">✓ verified</span>':''} ${d.banned?'<span class="badge bad">banned</span>':''}</h3>${kv({'Account ID':d.id,Gender:d.gender,Status:[d.paused?'paused':'',d.incognito?'incognito':'',d.busy?'busy':'',d.tonight?'tonight: '+d.tonight:''].filter(Boolean).join(', ')||'normal','Joined':fmtD(d.created_at),'Last active':fmtD(d.last_active),Email:d.full?d.email:'(restricted)','Birthdate':d.full?d.birthdate:'(restricted)','Stored location':d.full&&d.lat!=null?d.lat+', '+d.lng:'(restricted)',City:d.city,'Linked with':d.couple})}</div><div class="card"><h3>Profile</h3>${kv({Bio:d.bio,Boundaries:d.boundaries,Looking:d.looking,Intent:d.intent,Hosting:d.hosting,'Safer sex':d.safer_sex,'Public first':d.public_first,'Photo rule':d.photo_pref,'Intimate photos':d.intimate_pref,'Requests from':d.req_policy,'Opening question':d.opening_prompt})}</div><div class="card"><h3>Group Play</h3>${kv({Interested:d.group_types,Arrangements:d.group_formats,Role:d.group_role,'Group only':d.group_only,Boundaries:d.group_boundaries})}</div><div class="card"><h3>Counts</h3>${kv({Matches:d.counts&&d.counts.matches,'Messages sent':d.counts&&d.counts.messages_sent,'Reports against':d.counts&&d.counts.reports_against,'Reports made':d.counts&&d.counts.reports_made})}</div>${can('messages_view')?`<button class="btn g w" onclick="a3Menu()">View private Freak Menu answers (reason required)</button>`:''}`}
+window.a3Menu=async()=>{const r=await askReason('Viewing private Freak Menu answers');if(!r)return;let l;try{l=await rpc('admin_account_menu',{target:cur,reason:r})||[]}catch(e){return}modal(`<h3>Freak Menu answers</h3>${l.length?l.map(x=>`<div class="switch"><span>${esc(x.label)}</span><b>${esc(x.answer)}</b></div>`).join(''):'<p class="mu">No answers.</p>'}`)};
+let a3Rej=false;
+async function a3Media(){let reason='';if(a3Rej){reason=await askReason('Listing rejected and pending media');if(!reason){a3Rej=false}}
+  const l=await rpc('admin_account_media',{target:cur,include_rejected:a3Rej&&!!reason,reason})||[];
+  $('#a3').innerHTML=`<p class="mu xs">Nothing opens automatically. Each item you open is a separate, logged view. Private albums, chat media and rejected items need the right permission and a reason.</p><label class="cb"><input type="checkbox" ${a3Rej?'checked':''} onchange="a3Rej=this.checked;a3Media()"> Include rejected</label><div class="tw"><table class="t"><tr><th>Type</th><th>Where</th><th>Status</th><th>Date</th><th></th></tr>${l.map(x=>`<tr><td>${esc(String(x.media_type).replace('_',' '))}</td><td>${esc(x.direction==='own'?'own':x.direction+(x.other_name?' · '+x.other_name:''))}</td><td>${esc(x.status)}</td><td>${fmtDay(x.created_at)}</td><td style="white-space:nowrap"><button class="btn sm" onclick="viewMedia(${ja(x.bucket)},${ja(x.path)},${ja(x.status)})">View</button>${can('export')?` <button class="btn g sm" onclick="dlMedia(${ja(x.bucket)},${ja(x.path)})">📥</button>`:''}${can('media_revoke')?` <button class="btn d sm" onclick="revokeM(${ja(x.media_type)},${+x.media_id})">Revoke</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5" class="mu">No media.</td></tr>'}</table></div>`}
+window.viewMedia=async(bucket,path,status)=>{let reason='account review';if(bucket!=='photos'||status==='rejected'){reason=await askReason('Opening '+(bucket==='photos'?'a profile photo':'private media'));if(!reason)return}
+  const m=await signMedia([{bucket,path}],reason,'view');if(!m[path])return;const tag=esc((user.email||'staff').split('@')[0])+' · '+new Date().toISOString().slice(0,16);const wm=Array(16).fill(`<span>${tag}</span>`).join('');
+  const md_=modal(`<div style="position:relative;background:var(--bg)"><img src="${m[path]}" style="width:100%;max-height:70vh;object-fit:contain;display:block;pointer-events:none" alt=""><div class="wm">${wm}</div></div><p class="mu xs" style="padding-top:10px">This view is logged. The link expires in 5 minutes. Do not copy, share or keep this content outside Blend's review process.</p>`);md_.oncontextmenu=()=>false};
+window.dlMedia=async(bucket,path)=>{const r=await askReason('Downloading media (export)');if(!r)return;const m=await signMedia([{bucket,path}],r,'download');if(m[path])window.open(m[path],'_blank','noopener')};
+window.revokeM=async(type,id)=>{if(!(await confirmBox('Revoke this media?','Nobody, including the owner, will be able to see it again.',true,'Revoke')))return;const r=await askReason('Revoking media so nobody can see it');if(!r)return;const res=await act('admin_revoke_media',{p_type:type,p_id:+id,reason:r},'Revoked');if(res!==undefined)a3Media()};
+async function a3Activity(){$('#a3').innerHTML='<div id="act"><div class="empty"><span class="spin"></span></div></div>';const out=[];
+  const run=async(title,fn)=>{try{out.push(`<div class="card"><h3>${title}</h3>${await fn()}</div>`)}catch(e){}};
+  await run('Matches and conversations',async()=>{const l=await rpcQuiet('admin_account_matches',{target:cur})||[];return l.length?`<div class="tw"><table class="t"><tr><th>With</th><th>Messages</th><th>Calls</th><th>Last</th><th></th></tr>${l.map(x=>`<tr><td>${esc(x.partner_name)}</td><td>${x.msg_count}</td><td>${x.call_count}</td><td>${fmtDay(x.last_at)}</td><td>${can('messages_view')?`<button class="btn g sm" onclick="readConv(${ja(x.match_id)},${ja(x.partner_name||'')})">Read</button>`:''}</td></tr>`).join('')}</table></div>`:'<p class="mu">None.</p>'});
+  await run('Group rooms',async()=>{const l=await rpcQuiet('admin_account_groups',{target:cur})||[];return l.length?`<div class="tw"><table class="t"><tr><th>Room</th><th>Status</th><th>Their status</th><th>Members</th><th></th></tr>${l.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.room_status)}</td><td>${esc(x.my_status)}</td><td>${x.joined_count}</td><td>${can('messages_view')?`<button class="btn g sm" onclick="readGroup(${ja(x.room_id)})">Read</button>`:''}</td></tr>`).join('')}</table></div>`:'<p class="mu">None.</p>'});
+  await run('Calls (metadata only, nothing is recorded)',async()=>{const l=await rpcQuiet('admin_call_history',{target:cur})||[];return l.length?`<div class="tw"><table class="t"><tr><th>With</th><th>Type</th><th>Status</th><th>Seconds</th><th>Tokens</th><th>Date</th></tr>${l.map(x=>`<tr><td>${esc(x.direction+' · '+x.other_name)}</td><td>${esc(x.kind)}</td><td>${esc(x.status)}</td><td>${x.connected_seconds}</td><td>${x.tokens_charged}</td><td>${fmtDay(x.created_at)}</td></tr>`).join('')}</table></div>`:'<p class="mu">None.</p>'});
+  await run('Reports',async()=>{const l=await rpcQuiet('admin_report_history',{target:cur})||[];return l.length?`<div class="tw"><table class="t"><tr><th></th><th>Other</th><th>Category</th><th>Status</th><th>Date</th></tr>${l.map(x=>`<tr><td>${esc(x.direction)}</td><td>${esc(x.other_name)}</td><td>${esc(x.category)}</td><td>${esc(x.status)}</td><td>${fmtDay(x.created_at)}</td></tr>`).join('')}</table></div>`:'<p class="mu">None.</p>'});
+  await run('Wallet, tokens and payments',async()=>{const w=await rpcQuiet('admin_wallet_history',{target:cur});return `${kv({Balance:w.balance+' tokens','Chat pass until':w.pass_until?fmtD(w.pass_until):'none'})}<div class="tw" style="margin-top:8px"><table class="t"><tr><th>Payment</th><th>KSh</th><th>Status</th><th>Phone</th><th>Date</th></tr>${(w.payments||[]).map(x=>`<tr><td>${esc(x.purpose+(x.plan&&x.purpose==='chat_pass'?' ('+x.plan+')':''))}</td><td>${esc(x.amount)}</td><td>${esc(x.status)}</td><td>${maskPhone(x.phone)}</td><td>${fmtDay(x.created_at)}</td></tr>`).join('')}</table></div>`});
+  $('#act').innerHTML=out.join('')||'<p class="mu">Your role cannot see activity.</p>'}
+window.readConv=async(mid,name)=>{const r=await askReason('Reading a private conversation with '+name);if(!r)return;convView(mid,name,r,null,[])};
+window.convView=async(mid,name,r,before,acc2)=>{let l;try{l=await rpc('admin_match_messages',{target:cur,mid,before_id:before,lim:50,reason:r})||[]}catch(e){return}const all=[...l.reverse(),...acc2];const oldest=all.length?all[0].id:null;const prior=$('#cv');if(prior)prior.remove();
+  const m=modal(`<h3>Conversation with ${esc(name)}</h3><p class="mu xs">Viewing is logged with your reason. Message text is never copied into the audit log.</p>${l.length>=50?`<button class="btn g sm" id="cvOlder">Load older</button>`:''}${all.map(x=>`<div class="switch" style="display:block"><b>${esc(x.sender_name)}</b> <span class="mu xs">${fmtD(x.created_at)}</span><div>${esc(x.body)}</div></div>`).join('')||'<p class="mu">No messages.</p>'}`);m.id='cv';
+  const b=m.querySelector('#cvOlder');if(b)b.onclick=()=>convView(mid,name,r,oldest,all)};
+window.readGroup=async rid=>{const r=await askReason('Reading a group room');if(!r)return;let l;try{l=await rpc('admin_group_messages',{target:cur,rid,lim:100,reason:r})||[]}catch(e){return}modal(`<h3>Group room</h3>${l.reverse().map(m=>`<div class="switch" style="display:block"><b>${esc(m.sender_name)}</b> <span class="mu xs">${fmtD(m.created_at)}</span><div>${esc(m.body)}</div></div>`).join('')||'<p class="mu">No messages.</p>'}`)};
+async function a3Actions(){const d=acc||await rpc('admin_account_details',{target:cur,reason:''});acc=d;
+  $('#a3').innerHTML=`<div class="card"><h3>Status</h3><div class="row wrap">${can('verify')?`<button class="btn g sm" onclick="a3Flag('verified',${!d.verified})">${d.verified?'Remove verification':'Verify'}</button>`:''}${can('ban')?`<button class="btn ${d.banned?'g':'d'} sm" onclick="a3Flag('banned',${!d.banned})">${d.banned?'Unban':'Ban'}</button>`:''}</div>${!can('verify')&&!can('ban')?'<p class="mu">Your role cannot change account status.</p>':''}</div>${can('export')?`<div class="card"><h3>Export evidence</h3><p class="mu xs">A JSON file with profile, reports, evidence snapshots, media list and call metadata. It does not contain media files or links. Audited.</p><label class="cb"><input type="checkbox" id="exm"> Include messages (needs message access)</label><button class="btn w" onclick="a3Export()">Export</button></div>`:''}${can('risk_view')?`<div class="card"><h3>Ban-evasion signals</h3><p class="mu xs">Accounts that share a device or network with this one. Signals are hashed and kept 90 days. A shared network (a café, a family) is only a hint. A shared device with a banned account is stronger. Review before acting.</p><button class="btn g sm" onclick="a3Risk()">Show linked accounts</button><div id="rk"></div></div>`:''}<div class="card"><h3>Need more access?</h3><p class="mu xs">Break-glass gives you 30 minutes of extra access to private media, messages or rejected media. Owners review every request.</p><div class="row wrap">${['media_private','messages_view','rejected_view'].filter(p=>!can(p)).map(p=>`<button class="btn g sm" onclick="a3Glass('${p}')">Request ${p.replace('_',' ')}</button>`).join('')||'<span class="mu">You already have these.</span>'}</div></div>${can('audit_view')?`<div class="card"><h3>Access history for this account</h3><div id="ah"><button class="btn g sm" onclick="a3Audit()">Show who viewed this account</button></div></div>`:''}`}
+window.a3Flag=async(f,v)=>{if(await setFlag(cur,f,v)){acc=null;a3Actions()}};
+window.a3Export=async()=>{const r=await askReason('Exporting account evidence');if(!r)return;let j;try{j=await rpc('admin_export_account',{target:cur,reason:r,include_messages:$('#exm').checked})}catch(e){return}const b=new Blob([JSON.stringify(j,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='evidence-'+String(cur).slice(0,8)+'.json';a.click();ok('Export downloaded')};
+window.a3Glass=async p=>{const r=await askReason('Break-glass access to '+p.replace('_',' ')+' (min 20 characters)',20);if(!r)return;const res=await act('admin_break_glass',{p_perm:p,p_reason:r},'Access granted for 30 minutes');if(res===undefined)return;await loadMe();drawNav();a3Actions()};
+window.a3Audit=async()=>{let l;try{l=await rpc('admin_audit_history',{target:cur,lim:100})||[]}catch(e){return}$('#ah').innerHTML=auditTable(l)};
+window.a3Risk=async()=>{let l;try{l=await rpc('admin_risk_links',{target:cur})||[]}catch(e){return}$('#rk').innerHTML=l.length?`<div class="tw" style="margin-top:8px"><table class="t"><tr><th>Account</th><th>Link</th><th>Banned</th><th>Seen</th><th></th></tr>${l.map(x=>`<tr><td>${esc(x.other_name)}</td><td>${esc(x.link)}</td><td>${x.other_banned?'yes':'no'}</td><td>${fmtDay(x.last_seen)}</td><td><button class="btn g sm" onclick="acct360(${ja(x.other_id)})">Open</button></td></tr>`).join('')}</table></div>`:'<p class="mu">No linked accounts found.</p>'};
+
+const VIEWS={dash,blocks:()=>crudView('blocks'),faq:()=>crudView('faq'),interests:()=>crudView('interests'),prompts:()=>crudView('prompts'),plans:()=>crudView('plans'),ann:()=>crudView('ann'),legal:legalView,banned:bannedView,flags:flagsView,theme:themeView,settings:settingsView,secrets:secretsView,reports:reportsView,users:usersView,verify:verifyView,media:mediaView,appeals:appealsView,risk:riskView,payments:paymentsView,waitlist:waitlistView,staff:staffView,audit:auditView};
+/* ---------- v4: Daily Spark + Vibe check editors, Voice intro review ---------- */
+CRUD.sparks={title:'Daily Spark prompts',help:'One prompt a day in the app. A prompt with a fixed day (YYYY-MM-DD, Nairobi time) is used on that day; otherwise active prompts rotate in sort order. Answers show on profiles for 24 hours and go through the banned-words check.',
+  table:'daily_sparks',key:'id',up:'admin_upsert_spark',del:'admin_delete_spark',delArg:r=>({p_id:r.id}),toggle:'active',sortable:true,
+  fields:[{k:'prompt',l:'Prompt (3 to 140 characters)',t:'text',req:1,max:140},{k:'day',l:'Fixed day (optional, YYYY-MM-DD)',t:'text',pat:/^\d{4}-\d{2}-\d{2}$/},{k:'sort',l:'Sort order',t:'number'},{k:'active',l:'Active',t:'bool',def:true}],
+  head:['Prompt','Fixed day','Sort'],cols:r=>[esc(r.prompt),esc(r.day||'rotates'),esc(r.sort??'')]};
+CRUD.vibeq={title:'Vibe check questions',help:'Each match gets 3 of the active questions. Give 2 to 4 options separated by | . Keep them light and non-explicit: the vibe check is for fun and says nothing about consent.',
+  table:'vibe_sync_questions',key:'id',up:'admin_upsert_vibe_question',del:'admin_delete_vibe_question',delArg:r=>({p_id:r.id}),toggle:'active',sortable:true,
+  fields:[{k:'prompt',l:'Question',t:'text',req:1,max:140},{k:'options',l:'Options (2 to 4, separated by | )',t:'text',req:1},{k:'sort',l:'Sort order',t:'number'},{k:'active',l:'Active',t:'bool',def:true}],
+  validate:v=>{const n=String(v.options||'').split('|').map(x=>x.trim()).filter(Boolean).length;return n<2||n>4?'Give 2 to 4 options separated by |':null},
+  head:['Question','Options','Sort'],cols:r=>[esc(r.prompt),`<span class="mu xs">${esc(Array.isArray(r.options)?r.options.join(' | '):r.options)}</span>`,esc(r.sort??'')]};
+{const o=crudView;crudView=async function(name){const r=await o.apply(this,arguments);if(name==='vibeq'&&crudRows.vibeq)crudRows.vibeq.forEach(x=>{if(Array.isArray(x.options))x.options=x.options.join(' | ')});return r}}
+SECTIONS[1][1].push(['sparks','✨','Daily Spark',()=>can('cms')],['vibeq','💭','Vibe check questions',()=>can('cms')]);
+VIEWS.sparks=()=>crudView('sparks');VIEWS.vibeq=()=>crudView('vibeq');
+{const o=mediaView;mediaView=async function(){
+  if(mediaTab!=='voice'){await o.apply(this,arguments);const pills=$('#main h2+div');if(pills&&!pills.querySelector('[data-v4]'))pills.insertAdjacentHTML('beforeend',`<span class="pill" data-v4="1" onclick="mediaTab='voice';mediaView()">Voice intros</span>`);return}
+  const list=await rpc('admin_voice_queue')||[];let urls={};if(list.length)urls=await signMedia(list.slice(0,30).map(x=>({bucket:'voice',path:x.path})),'voice intro review','view');
+  $('#main').innerHTML=`<h2>Media review</h2><div>${[['photos','Profile photos'],['chat','Chat photos'],['voice','Voice intros']].map(p=>`<span class="pill ${p[0]===mediaTab?'on':''}" ${p[0]==='voice'?'data-v4="1"':''} onclick="mediaTab='${p[0]}';mediaView()">${p[1]}</span>`).join('')}</div><p class="mu xs" style="margin-bottom:10px">Up to 10 seconds each, not scanned automatically. Approve only the person's own voice with nothing explicit, hateful, or any sign of a minor. Rejecting removes it from the profile. ${list.length>30?'Showing the first 30.':''}</p>`+
+  (list.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${list.slice(0,30).map(x=>`<div class="card" style="margin:0"><div class="row sp"><b>${esc(x.name)}</b><span class="mu xs">${fmtD(x.created_at)}</span></div><div class="mu xs">${(x.duration_ms/1000).toFixed(1)} s</div>${urls[x.path]?`<audio controls preload="none" src="${esc(urls[x.path])}" style="width:100%;margin-top:8px"></audio>`:'<div class="mu xs" style="margin-top:8px">Could not open the file.</div>'}<div class="row wrap" style="margin-top:8px"><button class="btn sm" onclick="vrv(${+x.id},true)">Approve</button><button class="btn d sm" onclick="vrv(${+x.id},false)">Reject</button>${can('account_view')?`<button class="btn g sm" onclick="acct360(${ja(x.owner)})">Account 360</button>`:''}</div></div>`).join('')}</div>`:'<div class="empty">No voice intros waiting 🎉</div>')};
+  VIEWS.media=mediaView}
+window.vrv=async(id,okv)=>{if(!okv&&!(await confirmBox('Reject this voice intro?','It will be removed from the profile and not shown.',true,'Reject')))return;const r=await act('admin_review_voice',{vid:id,approve:okv},okv?'Approved':'Rejected');if(r!==undefined)mediaView()};
+start();
+</script></body></html>

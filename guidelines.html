@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#12070b">
+<title>Community Guidelines - Blend</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+.bl-doc nav{position:sticky;top:12px;z-index:10;display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;padding:5px;border-radius:99px;border:1px solid var(--hair);
+  background:color-mix(in srgb,var(--bg2) 78%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shadow-1)}
+.bl-doc nav a{margin:0;display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:99px;color:var(--mu);text-decoration:none;font-size:.88rem;font-weight:500;transition:color var(--t),background var(--t)}
+.bl-doc nav a:hover{color:var(--tx);background:color-mix(in srgb,var(--tx) 6%,transparent)}
+.bl-doc nav a[aria-current]{color:var(--on-accent);background:var(--grad);font-weight:650}
+.bl-doc h1{animation:bl-rise .7s var(--ease-out) backwards}
+#doc{animation:bl-rise .8s .08s var(--ease-out) backwards}
+#doc h2{padding-top:var(--s2);border-top:1px solid var(--hair)}
+#ann{margin:18px 0 0}.upd{margin-top:48px;font-size:.85rem;color:var(--mu);font-style:italic;font-family:var(--font-display)}
+</style>
+</head>
+<body><div class="bl-glow"></div><main class="bl-doc"><nav><a href="index.html">← Home</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="guidelines.html" aria-current="page">Guidelines</a></nav>
+<div id="ann"></div>
+<h1 id="dtitle">Community Guidelines</h1>
+<div id="doc"><p class="bl-note">Template for Blend. Replace [COMPANY], [EMAIL], [COUNTRY/STATE] and have a qualified lawyer review it for every place you launch before going live.</p><h2>Consent comes first</h2><p>Casual means no strings, not no respect. Everyone can say yes, no or stop at any point. Pressure, guilt-tripping and ignoring a no are not allowed.</p>
+<h2>Respect everyone</h2><p>Blend welcomes adults of every background. Attraction is fine. Stereotyping, fetishizing, slurs and treating anyone as a category instead of a person are not, and lead to removal.</p>
+<h2>Be honest</h2><p>Use your own recent photos, your real age and truthful intent. No catfishing, no impersonation.</p>
+<h2>Photos</h2><p>Profile photos must be clear, non-explicit, and show you. Private photos in chat are shared only with the other person's agreement and are checked before delivery. Never share someone else's photos, and never threaten to.</p>
+<h2>No money, no scams</h2><p>No payment for sex, escorting, promotion, or requests for money, gift cards or crypto. Do not move people to other apps to pressure them.</p>
+<h2>Meeting safely</h2><p>Meet in public first, tell a friend, control your own travel, and take extra care with alcohol and drugs. Use condoms and discuss testing openly and without judgement.</p>
+<h2>Group Play and Conversation Heat</h2><p>Listing an interest in group play is not an invitation. Never pressure anyone to add people, change plans or go further than they want. Conversation Heat only measures chat activity. It is not permission. Check in often. Anyone can slow down, stop or leave at any time and must be respected immediately.</p><h2>Requests, taps and messages</h2><p>One opener, then wait. Do not send the same message to many people, do not repeat a request after a decline, and do not tap or message to pressure someone. Never ask for photos, calls or meetings in a first request. Respect a decline, and block or report anyone who does not.</p><h2>Photos and albums</h2><p>Respect each person's photo settings. Do not ask again after a no. Never save, forward or screenshot someone's private photos, and never post them anywhere. Sharing intimate images without consent is abuse and can be a crime.</p><h2>Group rooms</h2><p>Only invite people you have matched with, and only with the knowledge of everyone in the room. Never add, name, quote or screenshot someone without their agreement. If anyone leaves or goes quiet, respect it. Reports from a room are reviewed with the room's context.</p><h2>Reporting</h2><p>Use the report button on any profile or chat. Block anyone at any time. If you are in danger, call your local emergency number: Blend is not an emergency service.</p>
+<h2>Consequences</h2><p>We warn, suspend or permanently ban. Suspected minors, threats and nonconsensual images are handled immediately and may be reported to authorities.</p></div>
+<p class="upd" id="dupd">Last updated: December 29, 2026</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="cms.js"></script>
+<script>
+(function(){
+const SLUG='guidelines';
+BlendCMS.init().then(()=>{
+  BlendCMS.banner(document.getElementById('ann'));
+  const l=BlendCMS.legal(SLUG);
+  if(!l||!l.body_md||!String(l.body_md).trim())return;
+  document.getElementById('doc').innerHTML=BlendCMS.md(l.body_md);
+  if(l.title){document.getElementById('dtitle').textContent=l.title;document.title=l.title+' - '+BlendCMS.setting('site_name','Blend')}
+  const d=l.updated_at?new Date(l.updated_at):null;
+  if(d&&!isNaN(d))document.getElementById('dupd').textContent='Last updated: '+d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})+(l.version?' (version '+(parseInt(l.version,10)||1)+')':'');
+});
+})();
+</script>
+</body></html>

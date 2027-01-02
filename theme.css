@@ -1,0 +1,175 @@
+/* Blend v3 design system: "a members' club after dark".
+   Deep wine-black, crimson, blush rose, deep wine, champagne amber. Serif display + clean sans.
+   Pages link this BEFORE their own <style> and use the vars only. Colour vars can be overridden
+   at runtime by cms.js (theme_* settings), so every derived colour below is built from the vars.
+
+   Contrast (WCAG 2.1, unchanged from v2):
+   --tx on --bg 17.6 / --card 16.1; --mu on --bg 8.7 / --card 7.9;
+   --on-accent on --a 4.68 / --b 9.1 / --amber 10.9 (every stop of --grad passes AA);
+   --a as text: 4.71 on --bg, 4.54 on --bg2 (use --b for accent text on --card / glass).
+   Never put --on-accent text on --c (deep wine); use --tx there (9.8). */
+:root{
+  /* palette (names are a contract; values match the seeded theme_* settings) */
+  --bg:#12070b;--bg2:#1c0a12;--card:#24101a;--line:#3a1a28;
+  --tx:#fbeff2;--mu:#c4a3ad;
+  --a:#e23a5e;          /* crimson primary */
+  --b:#ff8fa3;          /* blush rose */
+  --c:#7a1131;          /* deep wine */
+  --amber:#f2b56b;      /* champagne / candlelight amber */
+  --ok:#5fd39a;--bad:#ff6b6b;--on-accent:#1a0508;
+
+  /* gradients + glows */
+  --grad:linear-gradient(120deg,var(--a),var(--b) 55%,var(--amber));
+  --grad-rose:linear-gradient(135deg,var(--a),var(--b));
+  --grad-wine:linear-gradient(160deg,color-mix(in srgb,var(--a) 85%,#000),var(--c));
+  --glow:0 8px 30px color-mix(in srgb,var(--a) 27%,transparent);
+  --glow-strong:0 14px 44px color-mix(in srgb,var(--a) 47%,transparent);
+
+  /* surfaces */
+  --glass:color-mix(in srgb,var(--card) 70%,transparent);
+  --glass-2:color-mix(in srgb,var(--bg2) 78%,transparent);
+  --hair:color-mix(in srgb,var(--tx) 9%,transparent);      /* hairline borders on glass */
+  --hair-2:color-mix(in srgb,var(--tx) 16%,transparent);
+  --sheen:linear-gradient(180deg,color-mix(in srgb,var(--tx) 6%,transparent),transparent 40%);
+  --shadow-1:0 1px 0 color-mix(in srgb,var(--tx) 5%,transparent) inset,0 6px 18px rgba(0,0,0,.28);
+  --shadow-2:0 1px 0 color-mix(in srgb,var(--tx) 7%,transparent) inset,0 18px 48px rgba(0,0,0,.45);
+  --shadow-3:0 30px 80px rgba(0,0,0,.6);
+  --blur:saturate(150%) blur(18px);
+
+  /* 8px grid */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+
+  /* radii */
+  --r-xs:8px;--r-sm:12px;--r-md:16px;--r:20px;--r-lg:28px;--r-xl:36px;--r-pill:999px;
+
+  /* type */
+  --font:Inter,"Inter var",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-display:Fraunces,"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --tap:44px;
+
+  /* motion */
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --t-fast:.16s;--t:.28s;--t-slow:.6s;
+
+  /* film grain (inline SVG noise, no network) */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--tx);line-height:1.55;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  font-feature-settings:"cv11","ss01","ss03"}
+/* subtle film grain over every page; never intercepts taps */
+body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;background-image:var(--grain);
+  background-size:160px 160px;opacity:.045;mix-blend-mode:overlay}
+a{color:var(--b);text-underline-offset:3px}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px;border-radius:6px}
+::selection{background:color-mix(in srgb,var(--a) 55%,var(--c));color:var(--tx)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--line) 85%,var(--tx) 6%);border-radius:99px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-track{background:transparent}
+
+/* Typography helpers */
+.bl-display{font-family:var(--font-display);font-weight:500;letter-spacing:-.02em;font-optical-sizing:auto}
+.bl-eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+.bl-grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bl-muted{color:var(--mu)}
+
+/* Ambient candlelight glow layer: <div class="bl-glow"></div> (slowly breathes) */
+.bl-glow{position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+  background:radial-gradient(620px 440px at 12% 0%,color-mix(in srgb,var(--a) 24%,transparent),transparent 70%),
+             radial-gradient(760px 560px at 92% 16%,color-mix(in srgb,var(--c) 46%,transparent),transparent 70%),
+             radial-gradient(640px 440px at 50% 106%,color-mix(in srgb,var(--amber) 13%,transparent),transparent 70%);
+  animation:bl-breathe 28s var(--ease) infinite alternate}
+@keyframes bl-breathe{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-2%,1.5%,0) scale(1.06)}100%{transform:translate3d(2%,-1%,0) scale(1.02)}}
+
+/* Buttons */
+.bl-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);border:0;cursor:pointer;font:inherit;
+  font-weight:650;letter-spacing:.01em;min-height:var(--tap);padding:14px 28px;border-radius:var(--r-pill);color:var(--on-accent);
+  background:var(--grad);background-size:140% 100%;background-position:0 0;box-shadow:var(--glow),0 1px 0 rgba(255,255,255,.25) inset;
+  text-decoration:none;overflow:hidden;isolation:isolate;
+  transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease),background-position var(--t-slow) var(--ease),opacity .2s}
+.bl-btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .9s var(--ease)}
+.bl-btn:hover{transform:translateY(-2px);box-shadow:var(--glow-strong),0 1px 0 rgba(255,255,255,.3) inset;background-position:100% 0}
+.bl-btn:hover::after{transform:translateX(120%)}
+.bl-btn:active{transform:translateY(0) scale(.97);transition-duration:var(--t-fast)}
+.bl-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.bl-btn.ghost{background:var(--glass-2);color:var(--tx);border:1px solid var(--hair-2);box-shadow:none;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.bl-btn.ghost::after{display:none}
+.bl-btn.ghost:hover{border-color:color-mix(in srgb,var(--b) 70%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--b) 10%,transparent)}
+.bl-btn.wine{background:var(--c);color:var(--tx);box-shadow:none}
+.bl-btn.sm{padding:10px 20px;font-size:.9rem}
+
+/* Cards (glass) */
+.bl-card{position:relative;background:var(--sheen),var(--glass);border:1px solid var(--hair);border-radius:var(--r);padding:var(--s5);
+  box-shadow:var(--shadow-1);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+
+/* Chips */
+.bl-chip{display:inline-flex;align-items:center;min-height:var(--tap);padding:10px 18px;border-radius:var(--r-pill);border:1px solid var(--hair-2);background:var(--glass-2);
+  color:var(--mu);font:inherit;font-size:.92rem;cursor:pointer;transition:border-color var(--t),background var(--t),color var(--t),transform var(--t-fast) var(--ease)}
+.bl-chip:hover{border-color:color-mix(in srgb,var(--b) 70%,transparent);color:var(--tx)}
+.bl-chip:active{transform:scale(.96)}
+.bl-chip.on{background:var(--grad);color:var(--on-accent);border-color:transparent;font-weight:650;box-shadow:var(--glow)}
+
+/* Inputs */
+.bl-input,.bl-select,.bl-textarea{width:100%;min-height:var(--tap);padding:13px 18px;border-radius:var(--r-md);border:1px solid var(--hair-2);
+  background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--tx);font:inherit;transition:border-color var(--t),box-shadow var(--t),background var(--t)}
+.bl-input::placeholder,.bl-textarea::placeholder{color:var(--mu);opacity:.75}
+.bl-input:hover,.bl-select:hover,.bl-textarea:hover{border-color:color-mix(in srgb,var(--b) 40%,var(--line))}
+.bl-input:focus,.bl-select:focus,.bl-textarea:focus{outline:none;border-color:var(--b);background:var(--bg);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--b) 18%,transparent)}
+
+/* Status text */
+.bl-ok{color:var(--ok)}.bl-bad{color:var(--bad)}.bl-warn{color:var(--amber)}
+
+/* Announcement banner (filled by BlendCMS.banner(el)) */
+.bl-banner{display:flex;flex-direction:column;gap:var(--s2)}
+.bl-banner:empty{display:none}
+.bl-banner-item{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:var(--r-md);border:1px solid var(--hair-2);
+  background:var(--glass-2);color:var(--tx);font-size:.92rem;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);animation:bl-rise .5s var(--ease-out) both}
+.bl-banner-item b{font-weight:700}
+.bl-banner-item.info{border-color:color-mix(in srgb,var(--b) 45%,var(--line))}
+.bl-banner-item.warn{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,var(--bg2))}
+.bl-banner-item.promo{background:color-mix(in srgb,var(--a) 16%,var(--bg2));border-color:color-mix(in srgb,var(--a) 50%,var(--line))}
+.bl-banner-item button{margin-left:auto;min-width:32px;min-height:32px;background:none;border:0;color:var(--mu);cursor:pointer;font:inherit;font-size:1.1rem;line-height:1;border-radius:99px}
+.bl-banner-item button:hover{color:var(--tx);background:color-mix(in srgb,var(--tx) 8%,transparent)}
+
+/* Legal / long-form pages */
+.bl-doc{max-width:760px;margin:auto;padding:var(--s7) 20px var(--s9);line-height:1.75}
+.bl-doc h1{font-family:var(--font-display);font-weight:500;font-size:clamp(2.2rem,6vw,3.2rem);letter-spacing:-.025em;line-height:1.05;margin:.7em 0 .5em}
+.bl-doc h2{margin-top:var(--s6);font-family:var(--font-display);font-weight:500;font-size:1.4rem;letter-spacing:-.01em;color:var(--b)}
+.bl-doc h3{font-size:1.05rem;color:var(--amber)}
+.bl-doc p,.bl-doc li{color:var(--mu)}
+.bl-doc strong,.bl-doc b{color:var(--tx)}
+.bl-doc a{color:var(--amber)}
+.bl-doc nav a{margin-right:14px}
+.bl-note{background:color-mix(in srgb,var(--c) 30%,transparent);border:1px dashed color-mix(in srgb,var(--b) 70%,transparent);padding:12px 16px;border-radius:var(--r-sm);color:var(--tx);font-size:.9rem}
+
+/* Skeleton + shimmer */
+.bl-skel{position:relative;overflow:hidden;background:color-mix(in srgb,var(--card) 80%,var(--line));border-radius:var(--r-sm);color:transparent!important}
+.bl-skel::after,.bl-shimmer::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,color-mix(in srgb,var(--tx) 9%,transparent) 50%,transparent 80%);
+  transform:translateX(-100%);animation:bl-shimmer 1.6s var(--ease) infinite}
+.bl-shimmer{position:relative;overflow:hidden}
+@keyframes bl-shimmer{to{transform:translateX(100%)}}
+
+/* Shared motion */
+@keyframes bl-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes bl-fade{from{opacity:0}to{opacity:1}}
+@keyframes bl-pop{0%{opacity:0;transform:scale(.85)}60%{opacity:1;transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes bl-pulse{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.12)}70%{transform:scale(1)}}
+@keyframes bl-ring{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+@keyframes bl-sheet{from{transform:translateY(100%)}to{transform:none}}
+.bl-rise{animation:bl-rise .6s var(--ease-out) both}
+
+.bl-hide{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .bl-glow{animation:none!important}
+}
