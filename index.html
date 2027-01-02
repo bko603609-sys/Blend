@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Blend · Desire, with consent. An 18+ app for adults in Kenya</title>
+<meta name="description" content="Blend is an 18+ app for adults who know what they want. Verified profiles, mutual matches only, consent at every step, and extras paid quietly by M-Pesa.">
+<meta name="theme-color" content="#12070b">
+<meta property="og:title" content="Blend · Desire, with consent.">
+<meta property="og:description" content="Verified profiles, mutual matches only, consent at every step. Adults 18+.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>
+*{margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+html,body{overflow-x:hidden;overflow-x:clip}
+.hero-shell{overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,90%);margin:auto}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;font-optical-sizing:auto}
+h1 .grad,h2 .grad{font-style:italic;padding-right:.06em}
+
+/* Nav */
+nav.top{position:sticky;top:0;z-index:30;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);background:color-mix(in srgb,var(--bg) 66%,transparent);border-bottom:1px solid var(--hair)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:var(--s4)}
+.logo{font-family:var(--font-display);font-weight:600;font-size:1.7rem;letter-spacing:-.035em;display:flex;gap:10px;align-items:center;line-height:1}
+.logo i{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--c) 50%);display:inline-block;box-shadow:0 0 0 1px var(--hair-2),0 0 22px color-mix(in srgb,var(--a) 60%,transparent)}
+.links{display:flex;gap:30px;color:var(--mu);font-size:.92rem}
+.links a{position:relative;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--b);transform:scaleX(0);transform-origin:left;transition:transform var(--t) var(--ease)}
+.links a:hover{color:var(--tx)}.links a:hover::after{transform:scaleX(1)}
+#ann{width:min(1160px,90%);margin:14px auto 0}
+
+/* Hero */
+.hero-shell{position:relative;isolation:isolate}
+.aura{position:absolute;inset:-120px -10vw 0;z-index:-1;pointer-events:none;overflow:hidden}
+.aura i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen}
+.aura i:nth-child(1){width:46vw;height:46vw;max-width:620px;max-height:620px;left:-6vw;top:2vh;background:radial-gradient(circle,color-mix(in srgb,var(--a) 70%,transparent),transparent 65%);animation:drift1 26s var(--ease) infinite alternate}
+.aura i:nth-child(2){width:52vw;height:52vw;max-width:720px;max-height:720px;right:-12vw;top:-6vh;background:radial-gradient(circle,color-mix(in srgb,var(--c) 95%,transparent),transparent 65%);animation:drift2 32s var(--ease) infinite alternate}
+.aura i:nth-child(3){width:34vw;height:34vw;max-width:480px;max-height:480px;left:38%;bottom:-8vh;background:radial-gradient(circle,color-mix(in srgb,var(--amber) 40%,transparent),transparent 65%);opacity:.35;animation:drift3 22s var(--ease) infinite alternate}
+@keyframes drift1{to{transform:translate(8vw,6vh) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-6vw,8vh) scale(.92)}}
+@keyframes drift3{to{transform:translate(-10vw,-4vh) scale(1.2)}}
+.hero{min-height:calc(100svh - 72px);padding:56px 0 72px;display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center}
+.pill{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--hair-2);background:var(--glass-2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);padding:8px 16px;border-radius:999px;font-size:.8rem;letter-spacing:.04em;color:var(--mu)}
+.pill b{color:var(--ok);font-size:.6rem;animation:livep 2.4s var(--ease) infinite}
+@keyframes livep{50%{opacity:.35}}
+h1{font-size:clamp(3rem,8.2vw,6.6rem);line-height:.96;letter-spacing:-.035em;margin:26px 0 24px;font-weight:400}
+h1 .grad{font-weight:400;display:inline-block}
+.lead{color:var(--mu);font-size:clamp(1.05rem,1.6vw,1.22rem);max-width:540px;line-height:1.65}
+.cta{display:flex;gap:14px;margin:36px 0 30px;flex-wrap:wrap}
+.cta .bl-btn{padding:16px 30px;font-size:1rem}
+.trust{display:flex;gap:10px;flex-wrap:wrap;color:var(--mu);font-size:.84rem;list-style:none}
+.trust li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:99px;border:1px solid var(--hair);background:color-mix(in srgb,var(--bg2) 55%,transparent)}
+.trust li::before{content:"";width:16px;height:16px;border-radius:50%;flex:none;background:color-mix(in srgb,var(--ok) 18%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-4.9' fill='none' stroke='%235fd39a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.h-in>*{animation:bl-rise .9s var(--ease-out) backwards}
+.h-in>*:nth-child(2){animation-delay:.08s}.h-in>*:nth-child(3){animation-delay:.16s}.h-in>*:nth-child(4){animation-delay:.24s}.h-in>*:nth-child(5){animation-delay:.32s}
+
+/* Phone demo */
+.stage{position:relative;animation:bl-rise 1.1s .2s var(--ease-out) backwards}
+.phone{position:relative;width:min(340px,100%);margin:auto;aspect-ratio:9/17.5;border-radius:48px;padding:14px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--card) 90%,#fff 4%),var(--bg2));border:1px solid var(--hair-2);
+  box-shadow:0 0 0 8px color-mix(in srgb,var(--bg) 70%,#000),0 0 0 9px var(--hair),0 50px 100px rgba(0,0,0,.7),0 0 120px color-mix(in srgb,var(--a) 26%,transparent);
+  transform:rotate(-2deg);transition:transform 1s var(--ease)}
+.stage:hover .phone{transform:rotate(0) translateY(-4px)}
+.phone::before{content:"";position:absolute;top:22px;left:50%;width:84px;height:22px;margin-left:-42px;border-radius:99px;background:#000;z-index:3;opacity:.85}
+.stack{position:relative;height:calc(100% - 88px)}
+.pc{position:absolute;inset:0;border-radius:34px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;transition:transform .5s var(--ease),opacity .45s;overflow:hidden;color:var(--tx);box-shadow:0 0 0 1px var(--hair),0 12px 30px rgba(0,0,0,.35)}
+.pc::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(90% 50% at 30% 10%,rgba(255,255,255,.16),transparent 60%);pointer-events:none}
+.pc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,3,6,.92) 0,rgba(10,3,6,.3) 45%,transparent 65%)}
+.pc>*{position:relative;z-index:2}
+.pc .av{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-style:italic;font-size:3.4rem;font-weight:500;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:2}
+.pc h3{font-size:1.7rem;letter-spacing:-.02em}
+.pc p{font-size:.86rem;color:var(--tx);opacity:.85}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:.7rem;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ver{display:inline-flex;gap:5px;align-items:center;font-size:.72rem;color:var(--ok);font-weight:700;letter-spacing:.03em}
+.acts{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:16px}
+.rb{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid var(--hair-2);background:var(--glass);font-size:1.3rem;cursor:pointer;color:var(--tx);transition:transform var(--t) var(--ease-spring),box-shadow var(--t)}
+.rb:hover{transform:scale(1.1)}
+.rb:active{transform:scale(.9)}
+.rb.y{width:66px;height:66px;font-size:1.5rem;background:var(--grad-rose);border:0;color:var(--on-accent);box-shadow:var(--glow-strong)}
+.rb.y:hover{animation:bl-pulse 1.3s var(--ease) infinite}
+.toast{position:absolute;left:50%;top:52px;transform:translate(-50%,-20px) scale(.9);opacity:0;background:var(--grad-rose);color:var(--on-accent);font-weight:700;padding:10px 20px;border-radius:99px;
+  transition:transform .5s var(--ease-spring),opacity .3s;z-index:9;white-space:nowrap;box-shadow:var(--glow-strong);pointer-events:none}
+.toast.show{transform:translate(-50%,0) scale(1);opacity:1}
+.float{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;font-size:.8rem;font-weight:600;color:var(--tx);
+  background:color-mix(in srgb,var(--card) 72%,transparent);border:1px solid var(--hair-2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shadow-2);animation:bob 6s var(--ease) infinite alternate}
+.float small{display:block;color:var(--mu);font-weight:500;font-size:.7rem}
+.float .fi{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:.9rem;background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--b)}
+.float.f1{left:-8%;top:16%}
+.float.f2{right:-6%;top:48%;animation-delay:-2s}
+.float.f3{left:-12%;top:52%;animation-delay:-4s}
+.float.f3 .fi{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+@keyframes bob{to{transform:translateY(-12px)}}
+
+/* Trust strip */
+.strip{border-block:1px solid var(--hair);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 18%,transparent),transparent)}
+.strip ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);padding:28px 0}
+.strip li{display:flex;align-items:center;gap:14px}
+.strip .si{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;border:1px solid var(--hair-2);background:var(--glass-2);color:var(--amber)}
+.strip .si svg{width:22px;height:22px}
+.strip b{display:block;font-size:.95rem}
+.strip span{font-size:.8rem;color:var(--mu)}
+
+/* Sections */
+section{padding:112px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--amber);font-weight:600;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+h2{font-size:clamp(2.2rem,5vw,3.8rem);letter-spacing:-.03em;line-height:1.04;margin:16px 0 18px;font-weight:400}
+.sub{color:var(--mu);max-width:620px;font-size:1.06rem;line-height:1.7}
+
+.manifesto{padding:96px 0;text-align:center}
+.manifesto p{font-family:var(--font-display);font-weight:300;font-size:clamp(1.8rem,4.4vw,3.2rem);line-height:1.2;letter-spacing:-.02em;max-width:900px;margin:auto;color:var(--tx)}
+.manifesto p em{font-style:italic;color:var(--b)}
+.manifesto small{display:block;margin-top:22px;color:var(--mu);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.card{position:relative;background:var(--sheen),var(--glass);border:1px solid var(--hair);border-radius:var(--r-lg);padding:30px;overflow:hidden;
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shadow-1);transition:transform .5s var(--ease),border-color .4s,box-shadow .5s}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:radial-gradient(400px 200px at 50% 0%,color-mix(in srgb,var(--a) 16%,transparent),transparent 70%)}
+.card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--b) 35%,transparent);box-shadow:var(--shadow-2)}
+.card:hover::after{opacity:1}
+.card .ic{font-size:1.4rem;width:52px;height:52px;display:grid;place-items:center;border-radius:16px;margin-bottom:20px;color:var(--b);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--a) 22%,transparent),color-mix(in srgb,var(--c) 30%,transparent));border:1px solid var(--hair-2)}
+.card .ic svg{width:24px;height:24px}
+.card h3{font-size:1.35rem;letter-spacing:-.01em;margin-bottom:8px}.card p{color:var(--mu);font-size:.95rem;line-height:1.6}
+
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px}
+.step{position:relative;padding:28px 24px 26px;border-radius:var(--r-lg);border:1px solid var(--hair);background:linear-gradient(180deg,color-mix(in srgb,var(--card) 55%,transparent),transparent)}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font-family:var(--font-display);font-style:italic;font-weight:300;font-size:3rem;line-height:1;margin-bottom:22px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:1.3rem;margin-bottom:6px}
+.step p{color:var(--mu);font-size:.93rem;line-height:1.6}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}
+.chat{position:relative;background:var(--sheen),var(--glass);border:1px solid var(--hair-2);border-radius:var(--r-xl);padding:28px 24px;display:flex;flex-direction:column;gap:10px;
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shadow-2),0 0 80px color-mix(in srgb,var(--c) 30%,transparent)}
+.m{max-width:82%;padding:11px 16px;border-radius:20px;font-size:.93rem;line-height:1.45}
+.reveal.v .m{animation:bl-rise .6s var(--ease-out) backwards}
+.reveal.v .m:nth-child(2){animation-delay:.25s}.reveal.v .m:nth-child(3){animation-delay:.6s}.reveal.v .m:nth-child(4){animation-delay:.95s}.reveal.v .m:nth-child(5){animation-delay:1.3s}
+.m.l{background:var(--card);border:1px solid var(--hair);align-self:flex-start;border-bottom-left-radius:6px}
+.m.r{background:var(--grad-rose);color:var(--on-accent);align-self:flex-end;border-bottom-right-radius:6px;font-weight:550}
+.m.s{align-self:center;background:color-mix(in srgb,var(--c) 30%,transparent);border:1px dashed color-mix(in srgb,var(--b) 60%,transparent);color:var(--tx);font-size:.78rem;border-radius:12px;text-align:center}
+
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:48px}
+.plan{display:flex;flex-direction:column;gap:8px;border-radius:var(--r-lg);transition:transform .5s var(--ease),border-color .4s}
+.plan:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--amber) 45%,transparent)}
+.plan .kind{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:600}
+.plan h3{font-size:1.25rem}
+.plan .price{font-family:var(--font-display);font-size:2.3rem;font-weight:400;letter-spacing:-.02em;line-height:1.1}
+.plan .price small{font-family:var(--font);font-size:.85rem;color:var(--mu);font-weight:500;letter-spacing:0}
+.plan p{color:var(--mu);font-size:.9rem;line-height:1.55}
+.free{margin-top:26px;color:var(--mu);font-size:.92rem;display:flex;align-items:center;gap:10px}
+.free::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);flex:none}
+
+.faq #faqlist{margin-top:36px;border-top:1px solid var(--hair)}
+.faq details{border-bottom:1px solid var(--hair);padding:22px 0}
+.faq summary{cursor:pointer;font-family:var(--font-display);font-size:1.25rem;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:var(--tap)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--font);font-size:1.2rem;color:var(--b);border:1px solid var(--hair-2);transition:transform var(--t) var(--ease),background var(--t)}
+.faq details[open] summary::after{transform:rotate(45deg);background:color-mix(in srgb,var(--a) 18%,transparent)}
+.faq summary:hover{color:var(--b)}
+.faq p{color:var(--mu);margin-top:12px;white-space:pre-line;max-width:760px;line-height:1.7}
+.faq details[open] p{animation:bl-rise .4s var(--ease-out) backwards}
+
+.join{position:relative;overflow:hidden;text-align:center;border:1px solid var(--hair-2);border-radius:var(--r-xl);padding:88px 24px;isolation:isolate;
+  background:radial-gradient(600px 300px at 50% 0%,color-mix(in srgb,var(--a) 28%,transparent),transparent 70%),radial-gradient(500px 300px at 50% 120%,color-mix(in srgb,var(--amber) 14%,transparent),transparent 70%),color-mix(in srgb,var(--c) 22%,var(--bg))}
+.join .eyebrow::before{display:none}
+#wl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+#wl .bl-input{flex:1 1 220px;max-width:320px;border-radius:99px;padding-inline:22px}
+#wl .city{max-width:200px}
+#wlmsg{margin-top:16px;min-height:24px}
+footer{border-top:1px solid var(--hair);padding:48px 0 calc(40px + env(safe-area-inset-bottom));color:var(--mu);font-size:.85rem;text-align:center;line-height:1.9}
+footer a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--hair-2)}
+footer a:hover{color:var(--tx);text-decoration-color:var(--b)}
+.flogo{font-family:var(--font-display);font-size:2rem;letter-spacing:-.03em;color:var(--tx);margin-bottom:10px}
+
+#gate{position:fixed;inset:0;z-index:100;background:radial-gradient(600px 400px at 50% 30%,color-mix(in srgb,var(--a) 18%,transparent),transparent 70%),color-mix(in srgb,var(--bg) 94%,transparent);
+  -webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);display:grid;place-items:center;padding:20px}
+#gate .box{max-width:440px;text-align:center;background:var(--sheen),var(--glass);border:1px solid var(--hair-2);border-radius:var(--r-xl);padding:48px 32px;box-shadow:var(--shadow-3);animation:bl-pop .7s var(--ease-spring) backwards}
+#gate .big{font-family:var(--font-display);font-style:italic;font-size:4.2rem;font-weight:400;line-height:1}
+#gate h2{font-size:1.9rem;margin:10px 0 12px}
+.hide{display:none!important}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 1.1s var(--ease-out),transform 1.1s var(--ease-out)}
+.reveal.v{opacity:1;transform:none}
+@media(max-width:980px){.float.f1{left:0}.float.f2{right:0}.float.f3{left:0}.strip ul{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){
+  .hero,.two{grid-template-columns:1fr;gap:48px}.hero{min-height:0;padding-top:40px}
+  .grid,.steps{grid-template-columns:1fr}.links{display:none}
+  section{padding:80px 0}.two{gap:40px}
+  #safety .grid{grid-template-columns:1fr!important}
+}
+@media(max-width:520px){.strip ul{grid-template-columns:1fr}.float{display:none}.phone{transform:none}.cta .bl-btn{flex:1 1 100%}nav.top .bl-btn{padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.aura i,.float{animation:none!important}.phone{transform:none}}
+</style>
+</head>
+<body>
+<div class="bl-glow"></div>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <div class="box">
+    <div class="big grad">18+</div>
+    <h2 id="gt">Adults only</h2>
+    <p class="sub" style="margin:0 auto 28px">Blend is for people aged 18 or over. By entering, you confirm you are an adult and agree to our <a href="guidelines.html" style="text-decoration:underline">community guidelines</a>.</p>
+    <button class="bl-btn" id="enter" style="width:100%">I'm 18 or older · Enter</button>
+    <p style="margin-top:16px"><a href="https://www.google.com" style="color:var(--mu);font-size:.85rem">I'm under 18 · Leave</a></p>
+  </div>
+</div>
+
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#" aria-label="Blend home"><i></i><span id="brand">blend</span></a>
+  <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#safety">Safety</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <a class="bl-btn sm" href="live.html">Open app</a>
+</div></nav>
+
+<div id="ann" data-audience="landing"></div>
+
+<div class="hero-shell">
+<div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+<header class="hero" id="hero">
+  <div class="h-in">
+    <span class="pill"><b>●</b> <span data-f="pill">Adults 18+ · Opening city by city in Kenya</span></span>
+    <h1 data-f="title">Desire, <span class="grad">with consent.</span></h1>
+    <p class="lead" data-f="body">An after-dark space for adults who know what they want. Verified profiles, mutual matches only, and consent at every step, so you can be direct without being careless.</p>
+    <div class="cta"><a class="bl-btn" href="live.html" data-f="cta_primary">Enter Blend</a><a class="bl-btn ghost" href="#join" data-f="cta_secondary">Join the waitlist</a></div>
+    <ul class="trust" data-f="trust"><li>Selfie-verified badges</li><li>Mutual match only</li><li>Discreet by design</li></ul>
+  </div>
+  <div class="stage">
+    <div class="float f1" aria-hidden="true"><span class="fi">✓</span><span>Verified<small>Reviewed by our team</small></span></div>
+    <div class="float f2" aria-hidden="true"><span class="fi">♥</span><span>Mutual only<small>No cold messages</small></span></div>
+    <div class="float f3" aria-hidden="true"><span class="fi">M</span><span>M-Pesa<small>Nothing auto-renews</small></span></div>
+    <div class="phone" id="demo" aria-label="Interactive demo">
+      <div class="toast" id="toast">It's a match ♥</div>
+      <div class="stack" id="stack"></div>
+      <div class="acts">
+        <button class="rb" id="pass" aria-label="Pass">✕</button>
+        <button class="rb y" id="like" aria-label="Like">♥</button>
+      </div>
+    </div>
+  </div>
+</header>
+</div>
+</div>
+
+<div class="strip" aria-label="Why people trust Blend"><div class="wrap"><ul>
+  <li><span class="si" style="font-family:var(--font-display);font-style:italic;font-size:1rem">18+</span><div><b>Adults only</b><span>18+ confirmed at sign-up</span></div></li>
+  <li><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Selfie verification</b><span>Badges granted after review</span></div></li>
+  <li><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div><b>Consent-first</b><span>Mutual matches, blurred photos</span></div></li>
+  <li><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18h4"/></svg></span><div><b>Pay with M-Pesa</b><span>Extras only, never auto-renews</span></div></li>
+</ul></div></div>
+
+<main class="wrap">
+<div class="manifesto reveal"><p>Wanting is human. <em>Asking</em> is attractive. Respect is <em>non-negotiable.</em></p><small>The Blend code</small></div>
+
+<section id="how" class="reveal">
+  <span class="eyebrow">How it works</span>
+  <h2 data-f="title">From hello to meeting up, <span class="grad">on your terms.</span></h2>
+  <p class="sub" data-f="body"></p>
+  <div class="steps" data-f="steps">
+    <div class="step"><h3>Verify</h3><p>Confirm you're 18+ and add a quick selfie check for the verified badge.</p></div>
+    <div class="step"><h3>Set your intent</h3><p>Tonight, this week, ongoing, or just exploring. Add boundaries and discretion level.</p></div>
+    <div class="step"><h3>Match mutually</h3><p>Both sides must be interested. No unsolicited messages from strangers.</p></div>
+    <div class="step"><h3>Meet safely</h3><p>Chat, set expectations, share a check-in with a friend, and decide at your pace.</p></div>
+  </div>
+</section>
+
+<section class="two reveal" id="intent">
+  <div>
+    <span class="eyebrow">Clear intent</span>
+    <h2 data-f="title">No guessing games.</h2>
+    <p class="sub" data-f="body">Say what you're open to. We only show you people whose preferences fit yours, and you fit theirs. Tap the chips to see how it feels.</p>
+    <div class="chips" id="chips" data-f="chips">
+      <button class="bl-chip on">Tonight</button><button class="bl-chip">This week</button><button class="bl-chip on">Ongoing, no labels</button><button class="bl-chip">One time</button><button class="bl-chip">Travelling</button><button class="bl-chip">Discreet</button><button class="bl-chip">Open to all backgrounds</button>
+    </div>
+  </div>
+  <div class="chat" aria-label="Sample conversation">
+    <div class="m s">You matched · both want something casual</div>
+    <div class="m l">Hey ✌ Saw we're both free this week. Just checking, you're good with casual and no labels?</div>
+    <div class="m r">Yes, that's what I want. Public place first?</div>
+    <div class="m l">Perfect. I'll text my friend where we are, too.</div>
+    <div class="m s">🔒 Photos stay blurred until you tap to view</div>
+  </div>
+</section>
+
+<section id="features" class="reveal">
+  <span class="eyebrow">Features</span>
+  <h2 data-f="title">Built for people who value <span class="grad">honesty and respect.</span></h2>
+  <p class="sub" data-f="body"></p>
+  <div class="grid" data-f="items">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><h3>All backgrounds welcome</h3><p>Attraction across cultures is celebrated here. Fetishizing or stereotyping anyone is reported and removed.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Verified profiles</h3><p>Selfie verification badges cut down on fakes, bots and catfishing.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div><h3>Discreet mode</h3><p>Neutral app name and icon, generic notifications, blurred photos, and PIN lock.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></div><h3>Approximate location</h3><p>See distance bands, never exact coordinates. Or choose your area manually.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></svg></div><h3>Consent-first chat</h3><p>Intimate images arrive blurred. Block and report from every screen in one tap.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Safer-sex preferences</h3><p>Optionally share preferences and testing dates, always in your control.</p></div>
+  </div>
+</section>
+
+<section id="safety" class="two reveal">
+  <div>
+    <span class="eyebrow">Trust &amp; safety</span>
+    <h2 data-f="title">"No strings" never means <span class="grad">no respect.</span></h2>
+    <p class="sub" data-f="body">Casual doesn't mean careless. Consent is ongoing and can be withdrawn at any time. Our moderation team reviews reports fast, and repeat offenders are removed.</p>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin:0" data-f="items">
+    <div class="card"><h3>Block &amp; report</h3><p>Always one tap away.</p></div>
+    <div class="card"><h3>Safety check-ins</h3><p>Share plans with a trusted friend.</p></div>
+    <div class="card"><h3>Scam shields</h3><p>Warnings for links, crypto and gift cards.</p></div>
+    <div class="card"><h3>Delete anytime</h3><p>Your data, your call.</p></div>
+  </div>
+</section>
+
+<section id="pricing" class="reveal">
+  <span class="eyebrow">Pricing</span>
+  <h2>Free to match. <span class="grad">Pay only for extras.</span></h2>
+  <p class="sub">Prices in Kenyan shillings, paid by M-Pesa. Nothing renews automatically.</p>
+  <div class="plans" id="plans"></div>
+  <p class="free">Matching, reading messages, blocking, reporting, privacy controls and deleting your account are always free.</p>
+</section>
+
+<section id="faq" class="faq reveal">
+  <span class="eyebrow">FAQ</span><h2>Quick answers</h2>
+  <div id="faqlist">
+    <details><summary>Is Blend free?</summary><p>Core matching and every safety tool are free. Optional extras like chat passes, tokens for calls, boosts and Blend Plus are paid by M-Pesa, and nothing renews automatically.</p></details>
+    <details><summary>Is it only for interracial matches?</summary><p>Blend is built for adults who are open to connecting across backgrounds, and everyone is welcome. Respect is a rule, not a suggestion.</p></details>
+    <details><summary>How is my privacy protected?</summary><p>We show approximate distance only, strip photo metadata, send generic notifications, and never sell sensitive data. Messages are encrypted in transit and at rest, but they are not end-to-end encrypted, so authorised staff can access them for safety and moderation.</p></details>
+    <details><summary>Is explicit content allowed?</summary><p>Public profiles and photos must be non-explicit. Private sharing between matched adults requires consent and arrives blurred.</p></details>
+  </div>
+</section>
+
+<section id="join" class="reveal">
+  <div class="join">
+    <span class="eyebrow">Early access</span>
+    <h2 data-f="title">Be first in your city.</h2>
+    <p class="sub" style="margin:auto" data-f="body">Join the waitlist and help shape Blend. Cities open once enough people sign up.</p>
+    <form id="wl" novalidate>
+      <input class="bl-input" type="email" name="email" required maxlength="254" placeholder="you@email.com" aria-label="Email" autocomplete="email">
+      <input class="bl-input city" type="text" name="city" maxlength="80" placeholder="City (optional)" aria-label="City" autocomplete="address-level2">
+      <button class="bl-btn" type="submit" data-f="button">Join waitlist</button>
+    </form>
+    <p id="wlmsg" role="status" aria-live="polite"></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap" id="foot"><div class="flogo" aria-hidden="true">blend</div>© 2026 <span id="fbrand">Blend</span> · 18+ only · <a href="guidelines.html">Community Guidelines</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a><span id="fmail"></span><br><span data-f="body">Blend is not an emergency service. If you are in danger, contact local emergency services (in Kenya: 999 or 112).</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="cms.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CMS=window.BlendCMS;
+
+// Age gate
+const gate=$('#gate');
+if(localStorage.getItem('age18')==='1')gate.classList.add('hide');
+$('#enter').onclick=()=>{localStorage.setItem('age18','1');gate.classList.add('hide')};
+
+// Demo deck
+const G=[['var(--a)','var(--c)'],['var(--amber)','var(--a)'],['var(--c)','var(--b)'],['var(--b)','var(--c)'],['var(--a)','var(--amber)']];
+const people=[
+  {n:'Amara',a:27,c:'Kilimani · 2-5 km away',e:'A',t:['Tonight','Wine bars','Direct']},
+  {n:'Daniel',a:31,c:'Westlands · 2-5 km away',e:'D',t:['This week','Gym','No labels']},
+  {n:'Wanjiru',a:26,c:'Under 2 km away',e:'W',t:['Ongoing','Travel','Discreet']},
+  {n:'Kevin',a:29,c:'5-10 km away',e:'K',t:['Tonight','Music','Direct']},
+  {n:'Zawadi',a:30,c:'Under 5 km away',e:'Z',t:['One time','Dancing','Open-minded']}
+];
+const stack=$('#stack'),toast=$('#toast');
+let i=0;
+function render(){
+  stack.innerHTML='';
+  for(let k=Math.min(i+2,people.length-1);k>=i;k--){
+    const p=people[k],g=G[k%G.length],d=document.createElement('div');d.className='pc';
+    d.style.background=`linear-gradient(160deg,${g[0]},${g[1]})`;
+    d.style.transform=`scale(${1-(k-i)*.05}) translateY(${(k-i)*12}px)`;
+    d.innerHTML=`<div class="av">${p.e}</div><span class="ver">✓ Verified</span><h3>${p.n}, ${p.a}</h3><p>${p.c}</p><div class="tags">${p.t.map(x=>`<span class="tag">${x}</span>`).join('')}</div>`;
+    stack.appendChild(d);
+  }
+  if(i>=people.length){stack.innerHTML='<div style="display:grid;place-items:center;height:100%;text-align:center;color:var(--mu);padding:20px"><div><div style="font-family:var(--font-display);font-style:italic;font-size:2.6rem;color:var(--b)">♥</div><p>That\'s the demo.<br>The real thing is waiting.</p></div></div>'}
+}
+function act(like){
+  if(i>=people.length)return;
+  const top=stack.lastElementChild;
+  top.style.transform=`translateX(${like?'':'-'}130%) rotate(${like?18:-18}deg)`;top.style.opacity=0;
+  if(like&&Math.random()>.35){toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1600)}
+  setTimeout(()=>{i++;render()},320);
+}
+$('#like').onclick=()=>act(true);
+$('#pass').onclick=()=>act(false);
+addEventListener('keydown',e=>{if(gate.classList.contains('hide')){if(e.key==='ArrowRight')act(true);if(e.key==='ArrowLeft')act(false)}});
+render();
+function bindChips(){document.querySelectorAll('#chips .bl-chip').forEach(c=>c.onclick=()=>c.classList.toggle('on'))}
+bindChips();
+
+// Pricing (fallback mirrors the seeded plans table)
+const FALLBACK_PLANS=[
+  {code:'pass_24h',name:'Chat pass · 24 hours',kind:'chat_pass',price_kes:25,duration_hours:24,description:'Send messages and share photos for 24 hours.'},
+  {code:'pass_7d',name:'Chat pass · 7 days',kind:'chat_pass',price_kes:120,duration_hours:168,description:'A week of messaging.'},
+  {code:'pass_30d',name:'Chat pass · 30 days',kind:'chat_pass',price_kes:400,duration_hours:720,description:'A month of messaging.'},
+  {code:'tokens_100',name:'100 tokens',kind:'tokens',price_kes:100,tokens:100,description:'For voice and video calls. 1 token = KES 1. The caller pays per connected minute.'},
+  {code:'boost_30m',name:'Boost',kind:'boost',price_kes:50,duration_hours:null,description:'Move up in results for people who already match you, for 30 minutes.'},
+  {code:'plus_week',name:'Blend Plus · week',kind:'premium',price_kes:150,duration_hours:168,description:'See who liked you, backtrack, and one free boost a week.'},
+  {code:'plus_month',name:'Blend Plus · month',kind:'premium',price_kes:450,duration_hours:720,description:'See who liked you, backtrack, and one free boost a week.'}
+];
+const KIND={chat_pass:'Chat pass',tokens:'Tokens',boost:'Boost',premium:'Blend Plus'};
+function dur(h){h=+h;if(!h)return'';if(h%168===0)return h===168?'week':(h/168)+' weeks';if(h%24===0)return h===24?'24 hours':(h/24)+' days';return h+' hours'}
+function renderPlans(list){
+  const fmt=n=>Number(n).toLocaleString('en-KE');
+  list=(list&&list.length?list:FALLBACK_PLANS).filter(p=>p&&p.active!==false&&+p.price_kes>0)
+    .filter(p=>!(p.kind==='boost'&&!CMS.flag('boosts',true))&&!(p.kind==='premium'&&!CMS.flag('premium',true)))
+    .sort((a,b)=>(a.sort??0)-(b.sort??0));
+  $('#plans').innerHTML=list.map(p=>{
+    const per=p.kind==='tokens'?(p.tokens?`${fmt(p.tokens)} tokens`:''):(p.duration_hours?dur(p.duration_hours):'');
+    return `<div class="bl-card plan"><span class="kind">${esc(KIND[p.kind]||p.kind)}</span><h3>${esc(p.name)}</h3><div class="price">KES ${fmt(p.price_kes)}${per?` <small>/ ${esc(per)}</small>`:''}</div>${p.description?`<p>${esc(p.description)}</p>`:''}</div>`;
+  }).join('');
+}
+renderPlans(null);
+
+// CMS-driven sections. slug -> section element. Fallback markup stays when a field is missing.
+const MAP={hero:'#hero',how_it_works:'#how',four_questions:'#intent',no_strings:'#features',safety:'#safety',waitlist:'#join',footer:'#foot'};
+function setText(sec,f,v){const el=sec.querySelector(`[data-f="${f}"]`);if(el&&typeof v==='string'&&v.trim())el.textContent=v}
+function applyBlocks(){
+  Object.entries(MAP).forEach(([slug,sel])=>{
+    const sec=$(sel);if(!sec)return;
+    const title=CMS.t(slug,'title',null),body=CMS.t(slug,'body',null);
+    if(title){const h=sec.querySelector('[data-f="title"]');if(h){const acc=CMS.t(slug,'title_accent',null);h.innerHTML=esc(title)+(acc?` <span class="grad">${esc(acc)}</span>`:'')}}
+    if(body)setText(sec,'body',body);
+    ['pill','cta_primary','cta_secondary','button'].forEach(f=>setText(sec,f,CMS.t(slug,f,null)));
+    const trust=CMS.t(slug,'trust',null);
+    if(Array.isArray(trust)&&trust.length){const el=sec.querySelector('[data-f="trust"]');if(el)el.innerHTML=trust.map(x=>`<li>${esc(x)}</li>`).join('')}
+    const steps=CMS.t(slug,'steps',null);
+    if(Array.isArray(steps)&&steps.length){const el=sec.querySelector('[data-f="steps"]');if(el)el.innerHTML=steps.map(s=>`<div class="step"><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></div>`).join('')}
+    const items=CMS.t(slug,'items',null);
+    if(Array.isArray(items)&&items.length){const el=sec.querySelector('[data-f="items"]');if(el)el.innerHTML=items.map(s=>`<div class="card">${s.icon?`<div class="ic">${esc(s.icon)}</div>`:''}<h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></div>`).join('')}
+    const chips=CMS.t(slug,'chips',null);
+    if(Array.isArray(chips)&&chips.length){const el=sec.querySelector('[data-f="chips"]');if(el){el.innerHTML=chips.map((c,n)=>`<button class="bl-chip${n%3===0?' on':''}">${esc(c)}</button>`).join('');bindChips()}}
+  });
+  // hide empty optional subtitles
+  document.querySelectorAll('p.sub[data-f="body"]').forEach(p=>p.classList.toggle('hide',!p.textContent.trim()));
+}
+function applyFaq(){
+  const f=CMS.faq().filter(x=>x&&x.q);
+  if(!f.length)return;
+  $('#faqlist').innerHTML=f.map(x=>`<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('');
+}
+function applySettings(){
+  const name=CMS.setting('site_name',null);
+  if(name){$('#fbrand').textContent=name;$('#brand').textContent=String(name).toLowerCase()}
+  const mail=CMS.setting('support_email',null);
+  if(mail&&/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(mail))$('#fmail').innerHTML=` | <a href="mailto:${esc(mail)}">${esc(mail)}</a>`;
+  if(!CMS.flag('waitlist',true)){$('#join').classList.add('hide');document.querySelectorAll('a[href="#join"]').forEach(a=>a.classList.add('hide'))}
+}
+applyBlocks();
+CMS.init().then(()=>{
+  try{applyBlocks();applyFaq();renderPlans(CMS.plans());applySettings();CMS.banner($('#ann'),'landing')}catch(e){console.warn('cms render',e)}
+});
+
+// Waitlist -> rpc join_waitlist(p_email,p_city)
+const wl=$('#wl'),msg=$('#wlmsg');
+function say(t,ok){msg.textContent=t;msg.className=ok?'bl-ok':'bl-bad'}
+wl.onsubmit=async e=>{
+  e.preventDefault();
+  const email=wl.email.value.trim(),city=wl.city.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say('Please enter a valid email address.',false);wl.email.focus();return}
+  const sb=CMS.client();
+  if(!sb){say("The waitlist isn't connected yet. Please check back soon.",false);return}
+  const btn=wl.querySelector('button');btn.disabled=true;say('Adding you…',true);
+  try{
+    const {error}=await sb.rpc('join_waitlist',{p_email:email,p_city:city||null});
+    if(error){
+      const m=String(error.message||'');
+      if(/duplicate|already|unique/i.test(m))say("You're already on the list. We'll be in touch.",true);
+      else if(/rate|too many/i.test(m))say('Too many tries. Please wait a minute and try again.',false);
+      else say('Something went wrong. Please try again.',false);
+    }else{say(CMS.t('waitlist','success',"You're on the list! We'll be in touch."),true);wl.reset()}
+  }catch(err){say('Could not reach Blend. Check your connection and try again.',false)}
+  finally{btn.disabled=false}
+};
+
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('v')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+})();
+</script>
+
+</body>
+</html>

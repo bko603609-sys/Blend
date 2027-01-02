@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; connect-src https://*.supabase.co; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#12070b">
+<title>Safety check-in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="theme.css">
+<style>body{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+.c{position:relative;max-width:440px;width:100%;background:var(--sheen),var(--glass);border:1px solid var(--hair-2);border-radius:var(--r-xl);padding:40px 28px 32px;text-align:center;
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shadow-3),0 0 80px color-mix(in srgb,var(--a) 16%,transparent);animation:bl-rise .6s var(--ease-out) backwards}
+.s{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;font-size:2.4rem;margin-bottom:8px;border:1px solid var(--hair-2);
+  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--a) 28%,transparent),color-mix(in srgb,var(--c) 30%,transparent) 70%)}
+.mu{color:var(--mu);font-size:.9rem;line-height:1.6;margin-top:10px}.ok{color:var(--ok)}.w{color:var(--amber)}.bad{color:var(--bad);font-weight:600}
+h2{margin:10px 0 6px;font-family:var(--font-display);font-weight:500;font-size:1.7rem;letter-spacing:-.02em;line-height:1.15}
+#c>p.mu:only-child{position:relative;display:inline-block;overflow:hidden;padding:6px 18px;border-radius:99px;background:var(--glass-2)}
+#c>p.mu:only-child::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,color-mix(in srgb,var(--tx) 12%,transparent) 50%,transparent 80%);transform:translateX(-100%);animation:bl-shimmer 1.4s var(--ease) infinite}
+</style></head>
+<body><div class="bl-glow"></div><div class="c" id="c"><p class="mu">Loading...</p></div>
+<script src="config.js"></script>
+<script>
+const t=(location.hash.match(/t=([a-f0-9]{64})/)||[])[1];
+const el=document.getElementById('c');
+const fmt=d=>new Date(d).toLocaleString([], {weekday:'short',hour:'2-digit',minute:'2-digit'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function load(){
+  if(!t){el.innerHTML='<h2>Link not valid</h2>';return}
+  try{
+    const r=await fetch(window.BLEND_CONFIG.url+'/functions/v1/checkin-view?t='+t,{headers:{apikey:window.BLEND_CONFIG.key}});
+    if(!r.ok){el.innerHTML='<h2>Link not found</h2><p class="mu">It may have expired or been cancelled.</p>';return}
+    const d=await r.json();let icon='⏳',cls='mu',msg='Waiting for their check-in time.';
+    if(d.status==='ok'){icon='✅';cls='ok';msg='They checked in and said they are okay.'}
+    if(d.status==='asked'){icon='⚠';cls='w';msg='Their check-in time has passed. They have been asked if they are okay. If you are worried, message or call them now.'}
+    if(d.status==='alert'){icon='🚨';cls='bad';msg='No safe check-in received. Please try to reach '+esc(d.name)+' now. If you think they are in danger, call your local emergency number (in Kenya: 999 or 112).'}
+    if(d.status==='cancelled'){icon='-';msg='This check-in was cancelled.'}
+    el.innerHTML=`<div class="s">${icon}</div><h2>${esc(d.name)}'s safety check-in</h2><p class="${cls}">${msg}</p><p class="mu">Meeting around ${fmt(d.meet_at)}${d.area?' | '+esc(d.area):''}<br>Check-in due ${fmt(d.check_at)}${d.last_ok_at?'<br>Last OK '+fmt(d.last_ok_at):''}</p><p class="mu" style="font-size:.75rem">${d.label?'Shared with: '+esc(d.label)+'. ':''}This page shows only a first name, an approximate area and times. It updates by itself.</p>`;
+  }catch(e){el.innerHTML='<h2>Could not load</h2><p class="mu">Check your connection.</p>'}
+}
+load();setInterval(load,30000);
+</script></body></html>

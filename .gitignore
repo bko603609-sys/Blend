@@ -1,0 +1,15 @@
+# Never commit secrets or local tooling
+.env
+.env.*
+*.pem
+*.key
+.vercel/
+.supabase/
+supabase/.temp/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+# Large uploads/archives belong outside the deploy root
+*.zip
+*.pdf
